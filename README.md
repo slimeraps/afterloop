@@ -15,10 +15,6 @@ Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to Y
 
 ---
 
-Afterloop was called ChannelDeck until December 2026. To upgrade, quit ChannelDeck, open Afterloop, reconnect your accounts, then delete ChannelDeck.
-
----
-
 ## Features
 
 ### YouTube channels
@@ -254,12 +250,10 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/afterlo
 
 ### 1.0.0 (2026-12-12)
 
-ChannelDeck is now **Afterloop**, and version numbers start again at 1.0. Entries below 1.0.0 were released as ChannelDeck.
+The first Afterloop release. Version numbers start at 1.0; the entries below are development builds from before it.
 
-- New name, logo, icons, violet theme, and the Inter and Space Grotesk fonts.
-- Sidebar in three groups; Clips is now Content Library, Calendar is Schedule, Autopost is Automation and Channels is Connected Accounts.
-- On first start, Afterloop copies your ChannelDeck library (the old folder is left as it is). Quit ChannelDeck first, then reconnect each YouTube and Twitch account and paste the Twitch client secret again. Delete ChannelDeck afterwards so it can't post the same things twice.
-- Backups made by ChannelDeck still import.
+- New logo, icons, violet theme, and the Inter and Space Grotesk fonts.
+- Sidebar grouped into Publishing, Workspace and Management, with new page names: Content Library, Schedule, Automation and Connected Accounts.
 
 ### 2.6.0 (2026-12-05)
 
@@ -271,7 +265,7 @@ ChannelDeck is now **Afterloop**, and version numbers start again at 1.0. Entrie
 
 ### 2.4.0 (2026-11-30)
 
-- **Early views (2026-11-30):** a background job saves each new public upload's views at 1 h, 3 h, 6 h, 12 h, 24 h, 2 days and 7 days after it goes public, on every connected channel (uploads made outside ChannelDeck too). The Queue's new **First days** box (and each uploaded post's row) compares the latest one with the middle of your last 30 uploads of the same kind (Shorts or videos) at the same point: **Taking off** at 2× or more, **Slow start** under 40%, otherwise **Typical**; it shows just the view count until 5 earlier uploads have that milestone. A milestone missed while the Mac was asleep is skipped, not saved late. Every 30 minutes it reads each channel's newest 50 uploads (1 unit) and, only when one is new or has a milestone due, their statistics (1 unit per 50): about 50–60 units a day per channel. Saved in a new `video_snapshots` table (migration `0014_video_snapshots`), not in backups.
+- **Early views (2026-11-30):** a background job saves each new public upload's views at 1 h, 3 h, 6 h, 12 h, 24 h, 2 days and 7 days after it goes public, on every connected channel (uploads made outside Afterloop too). The Queue's new **First days** box (and each uploaded post's row) compares the latest one with the middle of your last 30 uploads of the same kind (Shorts or videos) at the same point: **Taking off** at 2× or more, **Slow start** under 40%, otherwise **Typical**; it shows just the view count until 5 earlier uploads have that milestone. A milestone missed while the Mac was asleep is skipped, not saved late. Every 30 minutes it reads each channel's newest 50 uploads (1 unit) and, only when one is new or has a milestone due, their statistics (1 unit per 50): about 50–60 units a day per channel. Saved in a new `video_snapshots` table (migration `0014_video_snapshots`), not in backups.
 - **Insights make more sense (2026-11-30):**
   - **Fair to older videos:** videos are ranked by views compared with your other uploads of a similar age ("2.3× typical"), from a curve fitted to the channel's own videos (log views against log age). Views per day since publishing ranked nearly every new Short above every older one, since most Short views come in the first days.
   - **In short:** a few plain sentences at the top: how far apart the best and worst are, whether YouTube barely showed the worst in the Shorts feed (or Home and suggested for videos) and where their views came from instead, and the clearest difference you control.
@@ -291,10 +285,10 @@ ChannelDeck is now **Afterloop**, and version numbers start again at 1.0. Entrie
 
 ### 2.3.0 (2026-11-28)
 
-- **Video insights:** a new **Insights** tab on the Analytics page. Pick a channel, Shorts or Videos, and 90 days / 1 year / All time. ChannelDeck reads your newest 500 uploads (about 1 Data API unit per 25 videos), ranks the public ones that are at least 3 days old by views per day since publishing, and compares the top fifth with the bottom fifth (4–50 videos each; at least 12 videos needed). It lists what the best have in common, what the worst have in common, and what the best do differently, using Fisher's exact test and Mann–Whitney U so a difference is only shown when it's unlikely to be chance (**Strong**, p < 0.05) or worth watching (**Possible**, p < 0.2).
+- **Video insights:** a new **Insights** tab on the Analytics page. Pick a channel, Shorts or Videos, and 90 days / 1 year / All time. Afterloop reads your newest 500 uploads (about 1 Data API unit per 25 videos), ranks the public ones that are at least 3 days old by views per day since publishing, and compares the top fifth with the bottom fifth (4–50 videos each; at least 12 videos needed). It lists what the best have in common, what the worst have in common, and what the best do differently, using Fisher's exact test and Mann–Whitney U so a difference is only shown when it's unlikely to be chance (**Strong**, p < 0.05) or worth watching (**Possible**, p < 0.2).
   - Traits: posting weekday and time of day (your Mac's time zone), length, title length, numbers, emoji, question marks, ALL-CAPS words and hashtags in the title, tags, autopost vs. editor vs. uploaded elsewhere, Twitch game, vertical layout, captions, series, the Twitch clip (its views, days from clip to post, who clipped it), and how viewers behaved (% viewed, likes, comments, shares and new subscribers per 1,000 views).
   - For the best and worst groups it also reads each video's **retention curve** (one YouTube Analytics call per video): % still watching at 3 s (Shorts) or 30 s (videos), halfway and at the end, and where the biggest drop is; and its **traffic sources** grouped like YouTube Studio (Shorts feed, Home/subscriptions, suggested, search, channel page, outside YouTube). For Shorts, **engaged views ÷ views** shows how many plays weren't swiped away.
-  - YouTube's own Short/video label (`creatorContentType`) decides the format; only if YouTube refuses that report does a video ChannelDeck didn't post count as a Short at 3 minutes or less (the page says so).
+  - YouTube's own Short/video label (`creatorContentType`) decides the format; only if YouTube refuses that report does a video Afterloop didn't post count as a Short at 3 minutes or less (the page says so).
   - **Breakdowns** over every compared video: median views per day by posting day, time, length, title length, game and how it was posted, relative to your typical video, with groups under 3 videos greyed out.
   - **Copy for Claude** puts both groups (with retention, traffic and clip columns), the breakdowns and the findings on the clipboard as a ready-to-paste prompt for claude.ai that asks for an in-depth analysis. Results are kept in memory for an hour; nothing is saved or sent anywhere. Retention and traffic are best-effort: if YouTube refuses them the report still loads, with a note.
   - YouTube thumbnails (`i.ytimg.com`) are now allowed in the page's content security policy.
@@ -375,7 +369,7 @@ ChannelDeck is now **Afterloop**, and version numbers start again at 1.0. Entrie
 
 ### 1.6.0 (2026-11-14)
 
-- New **Analytics** page: views, watch time, average view duration, subscribers gained and lost, a views-per-day chart and the top 10 videos for the last 7, 28 or 90 days. Pick one channel or **All channels**, which adds every signed-in channel together (average view duration is weighted by views; top videos are ranked across channels, each with its channel's color). A channel that can't be read is left out with the reason shown. It uses the YouTube Analytics API, which has its own quota, so it doesn't touch your 10,000 daily units; enable **YouTube Analytics API** once in your Google Cloud project. No new sign-in is needed. Titles of videos ChannelDeck didn't post cost one `videos.list` unit per load.
+- New **Analytics** page: views, watch time, average view duration, subscribers gained and lost, a views-per-day chart and the top 10 videos for the last 7, 28 or 90 days. Pick one channel or **All channels**, which adds every signed-in channel together (average view duration is weighted by views; top videos are ranked across channels, each with its channel's color). A channel that can't be read is left out with the reason shown. It uses the YouTube Analytics API, which has its own quota, so it doesn't touch your 10,000 daily units; enable **YouTube Analytics API** once in your Google Cloud project. No new sign-in is needed. Titles of videos Afterloop didn't post cost one `videos.list` unit per load.
 - Fix (2026-11-14): an autopost whose vertical file was already rendered (by an earlier post of the same clip and layout) got stuck on "Uploading" at 0%. It skipped the render, so it never learned the file's size and told YouTube the video was 0 bytes. The upload now reads the real size from the file first, refuses an empty or unknown-size file, and fails with a clear message instead of hanging.
 - Fixed: an imported backup can no longer put a bad Twitch login (like `../x`) into the clip folder path. A backup with a login that isn't letters, digits and underscore (1 to 25 characters) is refused, and the clip folder code refuses it too, so downloads can't land outside your clip folder.
 
@@ -386,7 +380,7 @@ ChannelDeck is now **Afterloop**, and version numbers start again at 1.0. Entrie
 
 ### 1.4.0 (2026-11-13)
 
-- New look: the ChannelDeck logo (the two cards with the play notch) in pink `#ffa6c9`, in the sidebar, the app icon and the menu bar icon. The dark theme uses the brand colors: ink `#10151d`, slate `#263241`, mist `#f5f7fa`, with a slightly darker pink (`#f292b8`) for main buttons and the current page, so the logo stands out.
+- New look: the Afterloop logo (the two cards with the play notch) in pink `#ffa6c9`, in the sidebar, the app icon and the menu bar icon. The dark theme uses the brand colors: ink `#10151d`, slate `#263241`, mist `#f5f7fa`, with a slightly darker pink (`#f292b8`) for main buttons and the current page, so the logo stands out.
 - Autopost: **Duplicate…** in a rule's ⋯ menu opens the rule editor with a copy of its settings, named "… (copy)", to save as a new rule.
 
 ### 1.3.1 (2026-11-13)
@@ -426,7 +420,7 @@ All ten phases are done; this is the first version with a number.
 #### Phase 10: Packaging (2026-11-13)
 
 - `npm run dist` builds an Apple Silicon `.dmg` (ad-hoc signed, not notarized), with ffmpeg, ffprobe and SQLite unpacked and the migrations bundled.
-- Added the **Set up ChannelDeck** checklist: Google client file → consent screen In production → add a channel → Twitch app → connect Twitch → clip folder. You can hide it, and bring it back from Settings.
+- Added the **Set up Afterloop** checklist: Google client file → consent screen In production → add a channel → Twitch app → connect Twitch → clip folder. You can hide it, and bring it back from Settings.
 - Added a build self-test (`AFTERLOOP_SELF_TEST`) that checks an installed app end to end in a throwaway folder.
 - Older backups (from before a setting existed) still import.
 - README: installing and opening the app, building it, and the self-test.
@@ -434,7 +428,7 @@ All ten phases are done; this is the first version with a number.
 #### Phase 9: Mac polish (2026-11-13)
 
 - Added the menu bar icon: pending count beside it; menu with the next publish time, Open, Sync clips now, Pause jobs and Quit.
-- Closing the window keeps ChannelDeck running in the menu bar (Settings → Keep in menu bar). Added launch at login.
+- Closing the window keeps Afterloop running in the menu bar (Settings → Keep in menu bar). Added launch at login.
 - Added the quota meter to the sidebar and Settings, and disk usage per Twitch channel.
 - Added "Delete local files after posting": video files of clips whose posts are all published (and vertical renders) are removed after the days you choose.
 - Added backup export/import. The file never holds sign-in tokens or secrets; imported channels need Reconnect, and imported rules start switched off.

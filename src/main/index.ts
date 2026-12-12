@@ -1,7 +1,6 @@
 import { join } from 'node:path'
 import { app, type BrowserWindow, dialog, Menu, session } from 'electron'
 import { resourcePath } from './paths'
-import { moveOldData } from './dataMove'
 import { runSelfTest } from './selfTest'
 import { captureScreens, prepareDemoFolder, seedDemoData } from './screenshots'
 import { APP_NAME } from '@shared/constants/app'
@@ -117,36 +116,6 @@ async function start(): Promise<void> {
     app.dock?.setIcon(resourcePath('icon.png'))
   }
 
-  // First start after the rename: bring ChannelDeck's library across (never in test modes).
-  let moved = false
-  if (!selfTestDir && !shotsDir) {
-    try {
-      const result = moveOldData({
-        oldDir: join(app.getPath('appData'), 'ChannelDeck'),
-        newDir: app.getPath('userData'),
-        homeDir: app.getPath('home')
-      })
-      if (result === 'old-app-running') {
-        dialog.showErrorBox(
-          'Quit ChannelDeck first',
-          `${APP_NAME} needs to copy your library. Quit ChannelDeck (including its menu bar icon), then open ${APP_NAME} again.`
-        )
-        app.exit(0)
-        return
-      }
-      moved = result === 'moved'
-    } catch (error) {
-      logger.error('[move] could not bring the old library across', error)
-      dialog.showErrorBox(
-        `${APP_NAME} couldn't copy your ChannelDeck library`,
-        `${error instanceof Error ? error.message : String(error)}\n\n` +
-          'Your ChannelDeck data is unchanged. Details are in ~/Library/Logs/Afterloop/main.log.'
-      )
-      app.exit(1)
-      return
-    }
-  }
-
   try {
     const repos = initDatabase()
     repos.eventLog.write({ kind: 'app.start', message: `${APP_NAME} ${app.getVersion()} started` })
@@ -202,15 +171,6 @@ async function start(): Promise<void> {
   // Confirm every channel's Google sign-in still works (1 quota unit each). Expired ones
   // get flagged "Needs re-auth" with a notification.
   void getYouTubeAccounts().checkAll()
-
-  if (moved) {
-    void dialog.showMessageBox({
-      type: 'info',
-      message: 'Your ChannelDeck library is now in Afterloop',
-      detail:
-        'Posts, clips, rules, templates and settings came across. Sign-ins could not: reconnect each YouTube and Twitch account on the Connected Accounts page, and paste your Twitch client secret again.\n\nThen delete ChannelDeck from Applications, so it can’t start and post the same things twice. If you had “Open at login” on, check it in Settings.'
-    })
-  }
 
   // Uploads (and later: clip sync, downloads, planner, status sync).
   setKickJobs(kickJobs)
