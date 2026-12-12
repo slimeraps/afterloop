@@ -65,4 +65,4 @@ export function looksLockedPrivate(
 }
 
 export const AUDIT_LOCK_MESSAGE =
-  'YouTube uploaded this video as private even though it was set to public/unlisted. That usually means your Google Cloud project must pass the YouTube API Services compliance audit before API uploads can be public. Change the visibility in YouTube Studio for now; ChannelDeck will not retry this.'
+  'YouTube uploaded this video as private even though it was set to public/unlisted. That usually means your Google Cloud project must pass the YouTube API Services compliance audit before API uploads can be public. Change the visibility in YouTube Studio for now; Afterloop will not retry this.'

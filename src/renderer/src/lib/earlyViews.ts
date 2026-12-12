@@ -13,7 +13,7 @@ export function earlyViewsTitle(early: EarlyViews, isShort: boolean): string {
   const base = `${whole.format(early.views)} views ${at} after going public.`
   if (early.typicalViews === null) {
     return (
-      `${base} ChannelDeck needs a few more of your ${isShort ? 'Shorts' : 'videos'} at ${at} ` +
+      `${base} Afterloop needs a few more of your ${isShort ? 'Shorts' : 'videos'} at ${at} ` +
       `before it can say what's typical (has ${early.peers}).`
     )
   }

@@ -244,12 +244,12 @@ export function AutopostPage(): React.JSX.Element {
       <EmptyState
         icon={Wand2}
         title="Autopost your Twitch clips"
-        action={<Button onClick={() => setPage('channels')}>Open Channels</Button>}
+        action={<Button onClick={() => setPage('channels')}>Open Connected Accounts</Button>}
       >
         Connect {!hasYouTube ? 'a YouTube channel' : ''}
         {!hasYouTube && !hasTwitch ? ' and ' : ''}
-        {!hasTwitch ? 'a Twitch channel' : ''} on the Channels page first. Then make a rule: which
-        clips, which channel, and what times.
+        {!hasTwitch ? 'a Twitch channel' : ''} on the Connected Accounts page first. Then make a
+        rule: which clips, which channel, and what times.
       </EmptyState>
     )
   }
@@ -258,7 +258,7 @@ export function AutopostPage(): React.JSX.Element {
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">Autopost</h1>
+          <h1 className="text-xl font-semibold">Automation</h1>
           <p className="text-sm text-muted-foreground">
             Rules fill daily time slots with clips from your bank as scheduled YouTube posts.
           </p>

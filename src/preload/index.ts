@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent, webUtils } from 'electron'
-import type { ChannelDeckApi } from '@shared/ipc/api'
+import type { AfterloopApi } from '@shared/ipc/api'
 import { isEventChannel, isInvokeChannel } from '@shared/ipc/channels'
 import { ipcErr } from '@shared/ipc/result'
 
@@ -8,7 +8,7 @@ import { ipcErr } from '@shared/ipc/result'
  * renderer never sees ipcRenderer, Node, or Electron. Only channels listed in
  * shared/ipc/channels.ts get through; main validates every payload again.
  */
-export const api: ChannelDeckApi = {
+export const api: AfterloopApi = {
   invoke(channel, ...input) {
     if (!isInvokeChannel(channel)) {
       return Promise.resolve(ipcErr('unknown_channel', `Unknown IPC channel: ${String(channel)}`))

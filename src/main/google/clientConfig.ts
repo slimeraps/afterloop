@@ -33,7 +33,7 @@ export function parseClientFile(text: string): GoogleClientConfig {
   }
   if (json && typeof json === 'object' && 'web' in json) {
     throw new UserFacingError(
-      'That is a "Web application" client. ChannelDeck needs a "Desktop app" client: in Google Cloud, create an OAuth client ID of type Desktop app and download its JSON.'
+      'That is a "Web application" client. Afterloop needs a "Desktop app" client: in Google Cloud, create an OAuth client ID of type Desktop app and download its JSON.'
     )
   }
   const parsed = installedSchema.safeParse(json)

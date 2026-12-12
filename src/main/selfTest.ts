@@ -13,7 +13,7 @@ import { editorAssetsDir, resourcePath } from './paths'
 import { getPosts, getYouTubeAccounts, initServices } from './services'
 
 /**
- * Build check (CHANNELDECK_SELF_TEST=<folder>). In a throwaway data folder: opens a new
+ * Build check (AFTERLOOP_SELF_TEST=<folder>). In a throwaway data folder: opens a new
  * database (runs every migration), makes a 2-second test video with the bundled ffmpeg, reads
  * it with ffprobe, renders a vertical version and an edit (join + text in a bundled font),
  * then queues it on a fake channel and runs the real upload job in Dry Run. Writes self-test.json and exits 0 only if all of it worked.
@@ -95,7 +95,7 @@ export async function runSelfTest(): Promise<number> {
         texts: [
           {
             id: 'self-test',
-            text: 'ChannelDeck',
+            text: 'Afterloop',
             startSec: 0,
             endSec: 1.2,
             x: 0.5,
@@ -124,7 +124,7 @@ export async function runSelfTest(): Promise<number> {
 
     repos.settings.update({ dryRun: true })
     const account = repos.accounts.create({
-      channelId: 'UC_CHANNELDECK_SELF_TEST',
+      channelId: 'UC_AFTERLOOP_SELF_TEST',
       channelTitle: 'Self-test channel'
     })
     const post = await getPosts().save({
@@ -132,7 +132,7 @@ export async function runSelfTest(): Promise<number> {
       input: {
         accountId: account.id,
         filePath: video,
-        title: 'ChannelDeck self-test',
+        title: 'Afterloop self-test',
         description: 'Dry Run only.',
         tags: [],
         categoryId: '20',

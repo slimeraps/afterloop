@@ -11,7 +11,7 @@ const timeOfDay = z
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use 24-hour HH:mm, for example 04:00')
 
 export const settingsShape = {
-  /** Absolute path to the clip bank. Default: ~/Movies/ChannelDeck/Clips. */
+  /** Absolute path to the clip bank. Default: ~/Movies/Afterloop/Clips. */
   clipsRoot: z.string().min(1),
   /** Local time the daily clip sync runs. */
   dailySyncTime: timeOfDay,
@@ -54,7 +54,7 @@ export const SETTING_KEYS = Object.keys(settingsShape) as SettingKey[]
 
 export function defaultSettings({ homeDir }: { homeDir: string }): Settings {
   return {
-    clipsRoot: `${homeDir.replace(/\/+$/, '')}/Movies/ChannelDeck/Clips`,
+    clipsRoot: `${homeDir.replace(/\/+$/, '')}/Movies/Afterloop/Clips`,
     dailySyncTime: '04:00',
     uploadLeadHours: 24,
     uploadConcurrency: 1,

@@ -72,12 +72,12 @@ export async function signInWithGoogle({
     const missing = YOUTUBE_SCOPES.filter((scope) => !granted.has(scope))
     if (missing.length > 0) {
       throw new UserFacingError(
-        'ChannelDeck needs both YouTube permissions (manage your YouTube account, and upload videos). Click Add channel again and leave both boxes ticked.'
+        'Afterloop needs both YouTube permissions (manage your YouTube account, and upload videos). Click Add channel again and leave both boxes ticked.'
       )
     }
     if (!tokens.refresh_token) {
       throw new UserFacingError(
-        "Google didn't return a long-lived sign-in token. Click Add channel again; if it keeps happening, remove ChannelDeck's access at myaccount.google.com/permissions first."
+        "Google didn't return a long-lived sign-in token. Click Add channel again; if it keeps happening, remove Afterloop's access at myaccount.google.com/permissions first."
       )
     }
 

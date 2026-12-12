@@ -23,7 +23,7 @@ import { createSwipeTracker } from '@renderer/lib/swipe'
 import { cn } from '@renderer/lib/utils'
 import { useUiStore } from '@renderer/stores/ui'
 
-const MIME = 'application/x-channeldeck-post'
+const MIME = 'application/x-afterloop-post'
 const SHOWN: PostStatus[] = [
   'draft',
   'needs_approval',
@@ -160,8 +160,8 @@ export function CalendarPage(): React.JSX.Element {
         title="Nothing to plan yet"
         action={<Button onClick={() => setPage('channels')}>Add a channel</Button>}
       >
-        Connect a YouTube channel on the Channels page. Scheduled posts for every channel show up
-        here, colored by channel.
+        Connect a YouTube channel on the Connected Accounts page. Scheduled posts for every channel
+        show up here, colored by channel.
       </EmptyState>
     )
   }

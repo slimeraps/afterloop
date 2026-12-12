@@ -317,7 +317,7 @@ export function RuleEditor({
                   })}
                   {twitch.data?.length === 0 ? (
                     <span className="text-sm text-muted-foreground">
-                      Connect a Twitch channel on the Channels page first.
+                      Connect a Twitch channel on the Connected Accounts page first.
                     </span>
                   ) : null}
                 </div>

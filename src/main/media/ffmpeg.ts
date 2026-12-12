@@ -130,7 +130,7 @@ export async function renderEdit(args: {
   }
   await mkdir(dirname(args.output), { recursive: true })
   const part = `${args.output}.part`
-  const work = await mkdtemp(join(tmpdir(), 'channeldeck-edit-'))
+  const work = await mkdtemp(join(tmpdir(), 'afterloop-edit-'))
   try {
     let assPath: string | null = null
     const captions = captionEvents(args.spec)

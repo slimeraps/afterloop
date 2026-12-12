@@ -78,7 +78,7 @@ export function setKickJobs(fn: () => void): void {
 /** Creates the app's services. Call once, after initDatabase(). */
 export function initServices(): void {
   const repos = getRepos()
-  const demo = !app.isPackaged && Boolean(process.env['CHANNELDECK_SCREENSHOTS'])
+  const demo = !app.isPackaged && Boolean(process.env['AFTERLOOP_SCREENSHOTS'])
 
   mediaAccess = createMediaAccess({
     // The clip bank (and renders inside it) is always previewable.

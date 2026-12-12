@@ -10,7 +10,7 @@ export interface EditorState {
   initialFilePath: string | null
   /** A publish time picked in the calendar (empty slot clicked). */
   initialPublishAtUtc: string | null
-  /** A clip chosen on the Clips page ("Post…"). */
+  /** A clip chosen on the Content Library page ("Post…"). */
   initialClipId: string | null
   /** An edit from the video editor ("Post…"): the post uploads its render. */
   initialEdit: EditSpec | null

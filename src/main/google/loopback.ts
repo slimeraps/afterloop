@@ -56,7 +56,7 @@ export async function startLoopbackReceiver(
   let onRequest: ((req: IncomingMessage, res: ServerResponse) => void) | null = null
   const handler = (req: IncomingMessage, res: ServerResponse): void => {
     if (onRequest) onRequest(req, res)
-    else respond(res, 404, page('Not found', 'ChannelDeck is not waiting for a sign-in.'))
+    else respond(res, 404, page('Not found', 'Afterloop is not waiting for a sign-in.'))
   }
 
   const listen = (address: string, port: number) =>
@@ -72,7 +72,7 @@ export async function startLoopbackReceiver(
   } catch (error) {
     if ((error as { code?: string }).code === 'EADDRINUSE') {
       throw new UserFacingError(
-        `Port ${options.port ?? ''} is already in use, so the sign-in can't receive its reply. Close whatever is using it (or another ChannelDeck sign-in) and try again.`
+        `Port ${options.port ?? ''} is already in use, so the sign-in can't receive its reply. Close whatever is using it (or another Afterloop sign-in) and try again.`
       )
     }
     throw error
@@ -131,7 +131,7 @@ export async function startLoopbackReceiver(
             respond(
               res,
               400,
-              page('Sign-in link expired', 'Go back to ChannelDeck and start the sign-in again.')
+              page('Sign-in link expired', 'Go back to Afterloop and start the sign-in again.')
             )
             return
           }
@@ -140,7 +140,7 @@ export async function startLoopbackReceiver(
             respond(
               res,
               200,
-              page('Sign-in canceled', 'You can close this tab and return to ChannelDeck.')
+              page('Sign-in canceled', 'You can close this tab and return to Afterloop.')
             )
             finish(() =>
               reject(
@@ -160,12 +160,12 @@ export async function startLoopbackReceiver(
               400,
               page(
                 'Something went wrong',
-                'Google did not send a sign-in code. Try again from ChannelDeck.'
+                'Google did not send a sign-in code. Try again from Afterloop.'
               )
             )
             return
           }
-          respond(res, 200, page('Signed in', 'You can close this tab and return to ChannelDeck.'))
+          respond(res, 200, page('Signed in', 'You can close this tab and return to Afterloop.'))
           finish(() => resolve(code))
         }
       })

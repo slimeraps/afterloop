@@ -119,7 +119,8 @@ const backupPost = z.object({
 })
 
 export const backupSchema = z.object({
-  app: z.literal('ChannelDeck'),
+  // 'ChannelDeck' is the app's old name; its backups still import.
+  app: z.enum(['Afterloop', 'ChannelDeck']),
   format: z.literal(BACKUP_FORMAT),
   exportedAt: z.string(),
   /** Partial so a backup from an older version (fewer settings) still imports. */

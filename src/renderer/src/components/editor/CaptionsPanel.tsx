@@ -138,9 +138,9 @@ export function CaptionsPanel({ spec }: { spec: EditSpec }): React.JSX.Element {
             <AlertDialogHeader>
               <AlertDialogTitle>Download the caption model?</AlertDialogTitle>
               <AlertDialogDescription>
-                ChannelDeck downloads whisper.cpp's English speech model (small.en,{' '}
-                {megabytes || 190} MB) from its official model page on Hugging Face, checks it, and
-                keeps it on this Mac. Captions are then made entirely on your Mac.
+                Afterloop downloads whisper.cpp's English speech model (small.en, {megabytes || 190}{' '}
+                MB) from its official model page on Hugging Face, checks it, and keeps it on this
+                Mac. Captions are then made entirely on your Mac.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

@@ -104,7 +104,7 @@ export function createPostsService(deps: PostsServiceDeps) {
     if (!isAbsolute(path)) throw new UserFacingError('That file path is not valid.')
     if (!isVideoPath(path)) {
       throw new UserFacingError(
-        `${basename(path)} isn't a video file ChannelDeck recognizes (mp4, mov, m4v, webm, mkv…).`
+        `${basename(path)} isn't a video file Afterloop recognizes (mp4, mov, m4v, webm, mkv…).`
       )
     }
     return toMediaInfo(await deps.probe(path))
@@ -644,7 +644,7 @@ export function createPostsService(deps: PostsServiceDeps) {
         throw new UserFacingError(
           account?.tokenStatus === 'needs_reauth'
             ? `${account.channelTitle} needs you to sign in again before it can upload.`
-            : 'Uploads for this channel are switched off on the Channels page.'
+            : 'Uploads for this channel are switched off on the Connected Accounts page.'
         )
       }
       // You asked for it now: also test whether the channel's upload limit has lifted.

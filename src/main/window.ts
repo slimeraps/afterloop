@@ -10,7 +10,7 @@ export function createMainWindow(origin: AppOrigin): BrowserWindow {
     minWidth: 960,
     minHeight: 600,
     show: false,
-    title: 'ChannelDeck',
+    title: 'Afterloop',
     backgroundColor: '#09090b',
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 16, y: 18 },

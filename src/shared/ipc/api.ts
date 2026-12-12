@@ -6,7 +6,7 @@ import type { IpcResult } from './result'
  * The only thing the preload exposes to the renderer, as `window.api`.
  * `invoke` resolves to an IpcResult; the renderer's `lib/ipc.ts` unwraps it.
  */
-export interface ChannelDeckApi {
+export interface AfterloopApi {
   invoke<C extends InvokeChannel>(
     channel: C,
     ...input: InvokeInput<C> extends undefined ? [] : [InvokeInput<C>]

@@ -55,7 +55,7 @@ export function refreshTray(): void {
         label: 'Pause jobs',
         type: 'checkbox',
         checked: paused,
-        toolTip: 'No uploads, syncs or downloads start until you resume or restart ChannelDeck.',
+        toolTip: 'No uploads, syncs or downloads start until you resume or restart Afterloop.',
         click: () => {
           d.setPaused(!paused)
           refreshTray()

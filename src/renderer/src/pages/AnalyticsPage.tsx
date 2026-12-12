@@ -271,7 +271,7 @@ function Report({
                           </>
                         ) : null}
                         {all && v.postId ? ' · ' : null}
-                        {v.postId ? 'Posted by ChannelDeck' : null}
+                        {v.postId ? 'Posted by Afterloop' : null}
                       </span>
                     ) : null}
                   </td>
@@ -326,7 +326,7 @@ export function AnalyticsPage(): React.JSX.Element {
       <EmptyState
         icon={BarChart3}
         title="No channels to show"
-        action={<Button onClick={() => setPage('channels')}>Go to Channels</Button>}
+        action={<Button onClick={() => setPage('channels')}>Go to Connected Accounts</Button>}
       >
         Connect a YouTube channel (or reconnect one that needs signing in) to see its views, watch
         time, subscribers and top videos here.

@@ -137,7 +137,7 @@ export function ClipLibraryDialog({
           {clips.isSuccess && items.length === 0 ? (
             <p className="py-12 text-center text-sm text-muted-foreground">
               {accounts.length === 0
-                ? 'Connect a Twitch channel on the Channels page to build a clip library.'
+                ? 'Connect a Twitch channel on the Connected Accounts page to build a clip library.'
                 : unposted
                   ? 'No unposted clips match. Turn off “Unposted only” to see all clips.'
                   : 'No downloaded clips match.'}

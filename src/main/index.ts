@@ -30,19 +30,19 @@ import {
 } from './services'
 import { createMainWindow } from './window'
 
-// Name first: it decides ~/Library/Application Support/ChannelDeck and ~/Library/Logs/ChannelDeck.
+// Name first: it decides ~/Library/Application Support/Afterloop and ~/Library/Logs/Afterloop.
 app.setName(APP_NAME)
 
-// Self-test (CHANNELDECK_SELF_TEST=<empty folder>): checks a build end to end in a throwaway
+// Self-test (AFTERLOOP_SELF_TEST=<empty folder>): checks a build end to end in a throwaway
 // data folder and exits. Never touches your real database. See README → Building.
-const selfTestDir = process.env['CHANNELDECK_SELF_TEST']
+const selfTestDir = process.env['AFTERLOOP_SELF_TEST']
 if (selfTestDir) {
   app.setPath('userData', selfTestDir)
   app.setPath('logs', join(selfTestDir, 'logs'))
 }
-// Screenshot mode for UI work (CHANNELDECK_SCREENSHOTS=<empty folder>, from source only):
+// Screenshot mode for UI work (AFTERLOOP_SCREENSHOTS=<empty folder>, from source only):
 // demo data in a throwaway folder, no jobs, no network. See src/main/screenshots.ts.
-const shotsDir = !app.isPackaged ? process.env['CHANNELDECK_SCREENSHOTS'] : undefined
+const shotsDir = !app.isPackaged ? process.env['AFTERLOOP_SCREENSHOTS'] : undefined
 if (shotsDir) {
   app.setPath('userData', shotsDir)
   app.setPath('logs', join(shotsDir, 'logs'))
@@ -125,7 +125,7 @@ async function start(): Promise<void> {
     dialog.showErrorBox(
       `${APP_NAME} can't open its database`,
       `${databasePath()}\n\n${error instanceof Error ? error.message : String(error)}\n\n` +
-        'Details are in ~/Library/Logs/ChannelDeck/main.log.'
+        'Details are in ~/Library/Logs/Afterloop/main.log.'
     )
     app.exit(1)
     return
@@ -196,7 +196,7 @@ async function start(): Promise<void> {
       notify(
         paused ? 'Jobs paused' : 'Jobs resumed',
         paused
-          ? 'No uploads, syncs or downloads start until you resume (or restart ChannelDeck).'
+          ? 'No uploads, syncs or downloads start until you resume (or restart Afterloop).'
           : 'Uploads, syncs and downloads carry on.'
       )
     },

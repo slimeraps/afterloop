@@ -54,7 +54,7 @@ export function ConnectTwitchDialog({ onClose }: { onClose: () => void }): React
         <DialogHeader>
           <DialogTitle>Connect a Twitch channel</DialogTitle>
           <DialogDescription>
-            ChannelDeck asks only for permission to manage clips on that channel.
+            Afterloop asks only for permission to manage clips on that channel.
           </DialogDescription>
         </DialogHeader>
 

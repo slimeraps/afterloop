@@ -28,7 +28,7 @@ function fakeStorage(): SafeStorageLike {
 const CONFIG: GoogleClientConfig = {
   clientId: '1234567890-abc.apps.googleusercontent.com',
   clientSecret: 'GOCSPX-test',
-  projectId: 'channeldeck-test'
+  projectId: 'afterloop-test'
 }
 
 function memoryClientConfig(initial: GoogleClientConfig | null = CONFIG): ClientConfigStore {

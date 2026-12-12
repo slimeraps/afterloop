@@ -161,7 +161,7 @@ describe('insights report', () => {
     expect(report.best[0]).toMatchObject({
       videoId: 'v0',
       postId: post.id,
-      source: 'channeldeck',
+      source: 'afterloop',
       averageViewPercentage: 64.5,
       engagedViews: 70,
       shares: 3,

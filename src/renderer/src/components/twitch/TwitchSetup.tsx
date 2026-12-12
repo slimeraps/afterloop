@@ -39,7 +39,7 @@ export function TwitchSetup({
           Your Twitch app
         </CardTitle>
         <CardDescription>
-          ChannelDeck talks to Twitch through an app you register once in the Twitch developer
+          Afterloop talks to Twitch through an app you register once in the Twitch developer
           console.
         </CardDescription>
       </CardHeader>
@@ -101,7 +101,7 @@ export function TwitchSetup({
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          No secret? ChannelDeck can use Twitch’s device-code sign-in instead, but those sign-ins
+          No secret? Afterloop can use Twitch’s device-code sign-in instead, but those sign-ins
           expire after 30 days, so you’d reconnect monthly.
         </p>
       </CardContent>

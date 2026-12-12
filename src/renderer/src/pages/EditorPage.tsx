@@ -131,8 +131,8 @@ export function EditorPage(): React.JSX.Element {
       {projects.isSuccess && list.length === 0 ? (
         <EmptyState icon={Scissors} title="Edit a video" action={start}>
           Trim, cut and join clips, add text, switch between your vertical layouts or draw a new
-          one, and render the result. Edits save as projects while you work. On the Clips page,
-          select a few clips and choose Edit together… to join them.
+          one, and render the result. Edits save as projects while you work. On the Content Library
+          page, select a few clips and choose Edit together… to join them.
         </EmptyState>
       ) : (
         <div className="mx-auto max-w-6xl space-y-6 p-6">

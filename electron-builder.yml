@@ -1,6 +1,6 @@
 # macOS arm64 .dmg, ad-hoc signed, not notarized (first launch needs Open Anyway; see README).
-appId: com.slimeraps.channeldeck
-productName: ChannelDeck
+appId: com.slimeraps.afterloop
+productName: Afterloop
 copyright: Personal use
 directories:
   buildResources: build

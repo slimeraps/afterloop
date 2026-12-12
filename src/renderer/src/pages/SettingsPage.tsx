@@ -78,7 +78,7 @@ function SettingRow({
 
 /**
  * A file path cut from the left, so a long path still shows its last folders
- * ("…/ChannelDeck/clips") instead of "/Users/…". The full path is in the tooltip.
+ * ("…/Afterloop/clips") instead of "/Users/…". The full path is in the tooltip.
  */
 function PathText({
   path,
@@ -359,7 +359,7 @@ export function SettingsPage(): React.JSX.Element {
       <Section title="Mac">
         <SettingRow
           title="Keep in menu bar"
-          hint="Closing the window leaves ChannelDeck running in the menu bar, so uploads and clip syncs carry on. Quit from the menu bar icon or with ⌘Q."
+          hint="Closing the window leaves Afterloop running in the menu bar, so uploads and clip syncs carry on. Quit from the menu bar icon or with ⌘Q."
         >
           <Switch
             checked={s?.keepInTray ?? true}
@@ -384,7 +384,7 @@ export function SettingsPage(): React.JSX.Element {
           hint={
             info.data && !info.data.isPackaged
               ? 'Saved now; takes effect in the installed app (not while running from source).'
-              : 'Start ChannelDeck when you log in. With "Keep in menu bar" on, it starts in the menu bar.'
+              : 'Start Afterloop when you log in. With "Keep in menu bar" on, it starts in the menu bar.'
           }
         >
           <Switch

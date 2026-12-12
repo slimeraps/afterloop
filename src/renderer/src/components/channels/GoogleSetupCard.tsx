@@ -21,10 +21,10 @@ export function GoogleSetupCard({ problem }: { problem: string | null }): React.
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileKey2 className="size-5" aria-hidden />
-          Connect ChannelDeck to Google
+          Connect Afterloop to Google
         </CardTitle>
         <CardDescription>
-          ChannelDeck uses your own Google Cloud project to talk to YouTube. Set it up once:
+          Afterloop uses your own Google Cloud project to talk to YouTube. Set it up once:
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">

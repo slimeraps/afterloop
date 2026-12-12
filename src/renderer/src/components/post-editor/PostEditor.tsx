@@ -209,7 +209,7 @@ interface FormProps {
   /** A video dropped on the window before the editor opened, already inspected. */
   initialMedia: MediaInfo | null
   initialMediaError: string | null
-  /** A clip picked on the Clips page ("Post…"), with initialMedia = its file. */
+  /** A clip picked on the Content Library page ("Post…"), with initialMedia = its file. */
   initialClip: ClipView | null
   /** A publish time picked in the calendar. */
   initialPublishAtUtc: string | null
@@ -543,7 +543,9 @@ function PostEditorForm({
                 <SelectTrigger id="pe-channel" className="w-full">
                   <SelectValue
                     placeholder={
-                      usable.length ? 'Choose a channel' : 'Connect a channel first (Channels page)'
+                      usable.length
+                        ? 'Choose a channel'
+                        : 'Connect a channel first (Connected Accounts page)'
                     }
                   />
                 </SelectTrigger>
@@ -902,7 +904,7 @@ export function PostEditor(): React.JSX.Element | null {
     retry: false,
     gcTime: 0
   })
-  // "Post…" on the Clips page: the clip and its video file.
+  // "Post…" on the Content Library page: the clip and its video file.
   const fromClip = useQuery({
     queryKey: ['clipPost', editor.session, editor.initialClipId],
     queryFn: async (): Promise<{ clip: ClipView; media: MediaInfo }> => {

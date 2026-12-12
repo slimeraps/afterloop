@@ -131,7 +131,7 @@ describe('buildHealthSnapshot', () => {
   it('hides file paths and redacts secrets in event messages', () => {
     t.repos.eventLog.write({
       kind: 'x',
-      message: 'Could not read /Users/me/Movies/ChannelDeck/Clips/a.mp4 with code=abc123'
+      message: 'Could not read /Users/me/Movies/Afterloop/Clips/a.mp4 with code=abc123'
     })
     const [event] = snapshot().events
     expect(event?.message).toBe('Could not read [path] with code=[REDACTED]')
