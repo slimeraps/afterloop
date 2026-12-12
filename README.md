@@ -248,6 +248,15 @@ CHANNELDECK_SELF_TEST="$(mktemp -d)" release/mac-arm64/ChannelDeck.app/Contents/
 
 Newest first. The website's [changelog page](https://slimeraps.github.io/channeldeck/changelog.html) has a shorter version of each release.
 
+### Unreleased
+
+ChannelDeck is now **Afterloop** (2026-12-12). The sections above still use the old name until the release.
+
+- New name, logo, icons, violet theme, and the Inter and Space Grotesk fonts.
+- Sidebar in three groups; Clips is now Content Library, Calendar is Schedule, Autopost is Automation and Channels is Connected Accounts.
+- On first start, Afterloop copies your ChannelDeck library (the old folder is left as it is). Quit ChannelDeck first, then reconnect each YouTube and Twitch account and paste the Twitch client secret again. Delete ChannelDeck afterwards so it can't post the same things twice.
+- Backups made by ChannelDeck still import.
+
 ### 2.6.0 (2026-12-05)
 
 - **Views by channel (2026-12-05):** with **All channels** picked, the Analytics overview shows a donut of each channel's share of the total views, in the channel's own color, with a list of each channel's views and share (whole %, "<1%" for a small share). Hover a slice or a row to pick it out. It's hidden when only one channel is in the report, and says "No views in this range" when the total is 0. No extra YouTube calls: the All channels report already reads each channel separately, and now keeps each one's views (`byChannel`).
