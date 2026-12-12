@@ -13,11 +13,11 @@ import {
 } from 'lucide-react'
 
 export const PAGE_IDS = [
-  'clips',
-  'editor',
   'queue',
   'calendar',
   'autopost',
+  'clips',
+  'editor',
   'analytics',
   'channels',
   'templates',
@@ -28,8 +28,8 @@ export type PageId = (typeof PAGE_IDS)[number]
 
 /** The sidebar's headings, in order. */
 export const PAGE_GROUPS = [
-  { id: 'workspace', label: 'Workspace' },
   { id: 'publishing', label: 'Publishing' },
+  { id: 'workspace', label: 'Workspace' },
   { id: 'management', label: 'Management' }
 ] as const
 
@@ -48,27 +48,6 @@ export interface PageDef {
 }
 
 export const PAGES: readonly PageDef[] = [
-  {
-    id: 'clips',
-    group: 'workspace',
-    label: 'Content Library',
-    icon: Clapperboard,
-    emptyTitle: 'No clips banked yet',
-    emptyBody:
-      'Connect a Twitch account and Afterloop saves every clip to disk, sorted oldest to newest, and keeps it in sync daily.',
-    phase: 6,
-    offersNewPost: false
-  },
-  {
-    id: 'editor',
-    group: 'workspace',
-    label: 'Editor',
-    icon: Scissors,
-    emptyTitle: 'Edit a video',
-    emptyBody: 'Trim, cut and join clips, switch layouts, and render the result.',
-    phase: 11,
-    offersNewPost: false
-  },
   {
     id: 'queue',
     group: 'publishing',
@@ -100,6 +79,27 @@ export const PAGES: readonly PageDef[] = [
     emptyBody:
       'Rules turn banked clips into Shorts or videos on the daily time slots you pick, with review before upload by default.',
     phase: 7,
+    offersNewPost: false
+  },
+  {
+    id: 'clips',
+    group: 'workspace',
+    label: 'Content Library',
+    icon: Clapperboard,
+    emptyTitle: 'No clips banked yet',
+    emptyBody:
+      'Connect a Twitch account and Afterloop saves every clip to disk, sorted oldest to newest, and keeps it in sync daily.',
+    phase: 6,
+    offersNewPost: false
+  },
+  {
+    id: 'editor',
+    group: 'workspace',
+    label: 'Editor',
+    icon: Scissors,
+    emptyTitle: 'Edit a video',
+    emptyBody: 'Trim, cut and join clips, switch layouts, and render the result.',
+    phase: 11,
     offersNewPost: false
   },
   {

@@ -641,11 +641,11 @@ export async function seedDemoData(dir: string, repos: Repos): Promise<void> {
 // ---------------------------------------------------------------------------------------
 
 const PAGES = [
-  'Content Library',
-  'Editor',
   'Queue',
   'Schedule',
   'Automation',
+  'Content Library',
+  'Editor',
   'Analytics',
   'Connected Accounts',
   'Templates',

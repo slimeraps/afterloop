@@ -4,11 +4,11 @@ import { PAGE_IDS, PAGES, getPage, visiblePages } from './nav'
 describe('sidebar pages', () => {
   it('lists the sidebar pages in the order from the brief', () => {
     expect(PAGES.map((p) => `${p.group}: ${p.label}`)).toEqual([
-      'workspace: Content Library',
-      'workspace: Editor',
       'publishing: Queue',
       'publishing: Schedule',
       'publishing: Automation',
+      'workspace: Content Library',
+      'workspace: Editor',
       'management: Analytics',
       'management: Connected Accounts',
       'management: Templates',
