@@ -28,8 +28,13 @@ export function AppSidebar(): React.JSX.Element {
 
       <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto px-3">
         {PAGE_GROUPS.map((group) => (
-          <div key={group.id} role="group" aria-label={group.label} className="mb-3 space-y-0.5">
-            <div className="px-2 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+          <div
+            key={group.id}
+            role="group"
+            aria-label={group.label}
+            className="mb-3 space-y-0.5 [@media(max-height:720px)]:mb-0 [@media(max-height:720px)]:space-y-0"
+          >
+            <div className="px-2 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase [@media(max-height:720px)]:sr-only">
               {group.label}
             </div>
             {pages
@@ -43,7 +48,7 @@ export function AppSidebar(): React.JSX.Element {
                     onClick={() => setPage(id)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors',
+                      'flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors [@media(max-height:720px)]:py-1',
                       active
                         ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
                         : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground'
