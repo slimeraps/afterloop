@@ -7,19 +7,12 @@ directories:
   output: release
 # Package the Electron that's already installed (no download at build time).
 electronDist: node_modules/electron/dist
+# An allow list, so a stray file in the project folder (notes, secrets, local settings) can
+# never end up inside the app. Production node_modules are added by electron-builder.
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!tests/*'
-  - '!scripts/*'
-  - '!docs/*'
-  - '!drizzle/*'
-  - '!release/*'
-  - '!{electron.vite.config,vitest.config}.{js,ts,mjs,mts,cjs}'
-  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,.editorconfig,components.json,drizzle.config.ts}'
-  - '!{CLAUDE.md,PLAN.md,README.md}'
-  - '!{.env,.env.*,.npmrc}'
-  - '!{tsconfig.json,tsconfig.base.json,tsconfig.node.json,tsconfig.web.json}'
+  - out/**
+  - resources/**
+  - package.json
 # Native binaries can't run from inside app.asar; code resolves them with
 # .replace('app.asar', 'app.asar.unpacked').
 asarUnpack:
