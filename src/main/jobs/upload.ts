@@ -508,7 +508,7 @@ export function createUploadJob(deps: UploadJobDeps): UploadJob {
       let count = 0
       for (const post of repos.posts.list({ statuses: ['uploading', 'rendering'] })) {
         repos.posts.transition(post.id, 'interrupted', {
-          reason: 'ChannelDeck closed during the upload'
+          reason: 'Afterloop closed during the upload'
         })
         repos.postSteps.resetUnfinished(post.id)
         count += 1

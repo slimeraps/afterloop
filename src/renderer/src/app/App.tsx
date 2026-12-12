@@ -166,7 +166,7 @@ export function App(): React.JSX.Element {
       </main>
 
       {dragging ? (
-        <div className="pointer-events-none absolute inset-3 z-40 flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary bg-background/80 backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-3 z-40 flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-brand bg-background/80 backdrop-blur-sm">
           <FileVideo className="size-10" aria-hidden />
           <p className="text-sm font-medium">Drop to start a new post</p>
         </div>

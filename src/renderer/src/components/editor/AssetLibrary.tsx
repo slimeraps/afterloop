@@ -105,7 +105,7 @@ export function AssetLibrary({
                   <button
                     type="button"
                     onClick={() => onPick(asset)}
-                    className="flex w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-primary"
+                    className="flex w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-brand"
                   >
                     <div className="grid aspect-square place-items-center bg-[repeating-conic-gradient(#263241_0_25%,#161d28_0_50%)] bg-[length:16px_16px] p-2">
                       <img

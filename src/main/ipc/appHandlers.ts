@@ -25,12 +25,12 @@ export function registerAppHandlers(): void {
   handle('backup:export', async () => {
     const backup = getBackup().exportBackup()
     const options: Electron.SaveDialogOptions = {
-      title: 'Export ChannelDeck backup',
+      title: 'Export Afterloop backup',
       defaultPath: join(
         app.getPath('documents'),
-        `ChannelDeck backup ${backup.exportedAt.slice(0, 10)}.json`
+        `Afterloop backup ${backup.exportedAt.slice(0, 10)}.json`
       ),
-      filters: [{ name: 'ChannelDeck backup', extensions: ['json'] }]
+      filters: [{ name: 'Afterloop backup', extensions: ['json'] }]
     }
     const window = getMainWindow()
     const result = window
@@ -43,9 +43,9 @@ export function registerAppHandlers(): void {
 
   handle('backup:import', async () => {
     const options: Electron.OpenDialogOptions = {
-      title: 'Import ChannelDeck backup',
+      title: 'Import Afterloop backup',
       properties: ['openFile'],
-      filters: [{ name: 'ChannelDeck backup', extensions: ['json'] }]
+      filters: [{ name: 'Afterloop backup', extensions: ['json'] }]
     }
     const window = getMainWindow()
     const result = window
@@ -57,12 +57,9 @@ export function registerAppHandlers(): void {
     try {
       raw = JSON.parse(await readFile(path, 'utf8'))
     } catch (error) {
-      throw new UserFacingError(
-        "That file isn't valid JSON, so it can't be a ChannelDeck backup.",
-        {
-          cause: error
-        }
-      )
+      throw new UserFacingError("That file isn't valid JSON, so it can't be an Afterloop backup.", {
+        cause: error
+      })
     }
     return { imported: true as const, report: getBackup().importBackup(raw) }
   })

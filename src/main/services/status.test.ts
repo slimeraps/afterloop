@@ -87,7 +87,7 @@ describe('storage meter', () => {
       }
     ])
     t.repos.clips.setDownload('c1', { downloadStatus: 'downloaded', fileSize: 4096 })
-    t.repos.settings.update({ clipsRoot: '/nonexistent/channeldeck-test/clips' })
+    t.repos.settings.update({ clipsRoot: '/nonexistent/afterloop-test/clips' })
     const info = createStatusService({ repos: t.repos }).storage()
     expect(info.accounts).toEqual([
       { id: a.id, name: 'Alpha', color: '#22c55e', bytes: 4096, downloaded: 1, total: 1 }

@@ -186,7 +186,7 @@ describe('backup', () => {
     const report = service.importBackup(service.exportBackup())
     expect(report.added).toMatchObject({ youtubeChannels: 0, templates: 0, rules: 0, drafts: 0 })
     expect(report.skipped).toBe(7)
-    expect(() => service.importBackup({ app: 'Other' })).toThrow(/isn't a ChannelDeck backup/)
+    expect(() => service.importBackup({ app: 'Other' })).toThrow(/isn't an Afterloop backup/)
   })
 
   it('imports a backup from an older version that lacks newer settings', () => {
@@ -226,7 +226,7 @@ describe('backup: Twitch login', () => {
     ['non-ASCII letters', 'ünïcode']
   ])('rejects the whole import when the login is %s', (_what, login) => {
     const service = createBackupService({ repos: target.repos })
-    expect(() => service.importBackup(backupWithLogin(login))).toThrow(/isn't a ChannelDeck backup/)
+    expect(() => service.importBackup(backupWithLogin(login))).toThrow(/isn't an Afterloop backup/)
     // Nothing was imported, not even the parts that were fine.
     expect(target.repos.twitchAccounts.list()).toHaveLength(0)
     expect(target.repos.accounts.list({ includeRemoved: true })).toHaveLength(0)

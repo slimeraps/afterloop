@@ -102,7 +102,7 @@ export function SetupChecklist(): React.JSX.Element | null {
       optional: true,
       action: (
         <Button size="sm" onClick={() => setPage('channels')}>
-          Open Channels
+          Open Connected Accounts
         </Button>
       )
     },
@@ -155,7 +155,7 @@ export function SetupChecklist(): React.JSX.Element | null {
     <section className="mx-8 mt-6 rounded-lg border bg-card p-4" aria-label="Setup checklist">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-semibold">Set up ChannelDeck</h2>
+          <h2 className="font-semibold">Set up Afterloop</h2>
           <p className="text-sm text-muted-foreground">
             {done} of {steps.length} done. Twitch steps are only needed for the clip bank.
           </p>
@@ -171,7 +171,7 @@ export function SetupChecklist(): React.JSX.Element | null {
         </Button>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded bg-muted">
-        <div className="h-full bg-primary" style={{ width: `${(done / steps.length) * 100}%` }} />
+        <div className="h-full bg-brand" style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
       <ol className="mt-3 divide-y">
         {steps.map((step, i) => (
@@ -182,7 +182,7 @@ export function SetupChecklist(): React.JSX.Element | null {
                 step.done
                   ? 'border-green-500 bg-green-500/15 text-green-400'
                   : step === next
-                    ? 'border-primary text-primary'
+                    ? 'border-brand text-brand-soft'
                     : 'text-muted-foreground'
               )}
             >

@@ -39,7 +39,7 @@ export function ChannelsPage(): React.JSX.Element {
           <div>
             <h2 className="text-base font-semibold">YouTube channels</h2>
             <p className="text-sm text-muted-foreground">
-              Channels ChannelDeck can upload to. They share one daily YouTube quota.
+              Channels Afterloop can upload to. They share one daily YouTube quota.
             </p>
           </div>
           {configured ? (

@@ -137,7 +137,7 @@ export function ClipLibraryDialog({
           {clips.isSuccess && items.length === 0 ? (
             <p className="py-12 text-center text-sm text-muted-foreground">
               {accounts.length === 0
-                ? 'Connect a Twitch channel on the Channels page to build a clip library.'
+                ? 'Connect a Twitch channel on the Connected Accounts page to build a clip library.'
                 : unposted
                   ? 'No unposted clips match. Turn off “Unposted only” to see all clips.'
                   : 'No downloaded clips match.'}
@@ -149,7 +149,7 @@ export function ClipLibraryDialog({
                   key={clip.id}
                   type="button"
                   onClick={() => onPick(clip)}
-                  className="group overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-primary"
+                  className="group overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-brand"
                 >
                   <div className="relative aspect-video bg-muted">
                     {clip.thumbnailUrl ? (

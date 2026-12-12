@@ -32,7 +32,7 @@ export function createBackupService(deps: { repos: Repos; clock?: Clock }) {
     const seriesName = new Map(repos.series.list().map((s) => [s.id, s.name]))
 
     return {
-      app: 'ChannelDeck',
+      app: 'Afterloop',
       format: BACKUP_FORMAT,
       exportedAt: clock().toISOString(),
       settings: repos.settings.get(),
@@ -149,7 +149,7 @@ export function createBackupService(deps: { repos: Repos; clock?: Clock }) {
     const parsed = backupSchema.safeParse(raw)
     if (!parsed.success) {
       throw new UserFacingError(
-        `That isn't a ChannelDeck backup this version can read (${parsed.error.issues[0]?.path.join('.') || 'format'}: ${parsed.error.issues[0]?.message}).`
+        `That isn't an Afterloop backup this version can read (${parsed.error.issues[0]?.path.join('.') || 'format'}: ${parsed.error.issues[0]?.message}).`
       )
     }
     const b = parsed.data

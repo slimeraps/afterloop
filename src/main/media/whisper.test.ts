@@ -49,8 +49,8 @@ describe('downloadModel', () => {
 })
 
 // A real transcription, when a model is available (the CI and most test runs skip it):
-// CHANNELDECK_TEST_WHISPER_MODEL=/path/to/ggml-small.en-q5_1.bin npm test
-const MODEL = process.env['CHANNELDECK_TEST_WHISPER_MODEL']
+// AFTERLOOP_TEST_WHISPER_MODEL=/path/to/ggml-small.en-q5_1.bin npm test
+const MODEL = process.env['AFTERLOOP_TEST_WHISPER_MODEL']
 const BINARY = resolve(import.meta.dirname, '../../../resources/bin/whisper-cli')
 
 describe.skipIf(!MODEL || process.platform !== 'darwin')(

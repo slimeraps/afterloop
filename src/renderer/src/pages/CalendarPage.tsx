@@ -23,7 +23,7 @@ import { createSwipeTracker } from '@renderer/lib/swipe'
 import { cn } from '@renderer/lib/utils'
 import { useUiStore } from '@renderer/stores/ui'
 
-const MIME = 'application/x-channeldeck-post'
+const MIME = 'application/x-afterloop-post'
 const SHOWN: PostStatus[] = [
   'draft',
   'needs_approval',
@@ -160,8 +160,8 @@ export function CalendarPage(): React.JSX.Element {
         title="Nothing to plan yet"
         action={<Button onClick={() => setPage('channels')}>Add a channel</Button>}
       >
-        Connect a YouTube channel on the Channels page. Scheduled posts for every channel show up
-        here, colored by channel.
+        Connect a YouTube channel on the Connected Accounts page. Scheduled posts for every channel
+        show up here, colored by channel.
       </EmptyState>
     )
   }
@@ -296,7 +296,7 @@ export function CalendarPage(): React.JSX.Element {
                 key={d.toISODate()}
                 className={cn(
                   'border-l px-2 py-1.5 text-xs',
-                  d.hasSame(now, 'day') && 'font-semibold text-primary'
+                  d.hasSame(now, 'day') && 'font-semibold text-brand-soft'
                 )}
               >
                 {d.toFormat('ccc d')}
@@ -324,7 +324,7 @@ export function CalendarPage(): React.JSX.Element {
                     className={cn(
                       'min-h-[52px] space-y-0.5 border-b border-l p-0.5',
                       past ? 'bg-muted/20' : 'cursor-pointer hover:bg-muted/30',
-                      dropTarget === key && 'bg-primary/15 ring-1 ring-primary ring-inset'
+                      dropTarget === key && 'bg-brand/15 ring-1 ring-brand ring-inset'
                     )}
                   >
                     {items.map((p) => (
@@ -362,7 +362,7 @@ export function CalendarPage(): React.JSX.Element {
                   'min-h-0 space-y-0.5 overflow-hidden border-b border-l p-1 first:border-l-0',
                   !inMonth && 'bg-muted/20 text-muted-foreground',
                   d.endOf('day') > now && 'cursor-pointer hover:bg-muted/30',
-                  dropTarget === key && 'bg-primary/15 ring-1 ring-primary ring-inset'
+                  dropTarget === key && 'bg-brand/15 ring-1 ring-brand ring-inset'
                 )}
               >
                 <div

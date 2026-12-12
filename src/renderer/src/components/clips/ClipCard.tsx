@@ -52,7 +52,7 @@ export function ClipCard({
     <div
       className={cn(
         'group overflow-hidden rounded-lg border bg-card transition-colors',
-        selected && 'border-primary ring-1 ring-primary',
+        selected && 'border-brand ring-1 ring-brand',
         clip.hidden && 'opacity-60'
       )}
     >

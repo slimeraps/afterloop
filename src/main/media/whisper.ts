@@ -119,7 +119,7 @@ export async function transcribe(args: {
   binary?: string
 }): Promise<CaptionWord[]> {
   if (!existsSync(args.model)) throw new UserFacingError('Download the caption model first.')
-  const work = await mkdtemp(join(tmpdir(), 'channeldeck-captions-'))
+  const work = await mkdtemp(join(tmpdir(), 'afterloop-captions-'))
   try {
     const wav = join(work, 'audio.wav')
     // whisper.cpp wants 16 kHz mono PCM.

@@ -14,7 +14,7 @@ describe('isAppUrl', () => {
 
   it('accepts the bundled renderer file when packaged', () => {
     const file =
-      'file:///Applications/ChannelDeck.app/Contents/Resources/app.asar/out/renderer/index.html'
+      'file:///Applications/Afterloop.app/Contents/Resources/app.asar/out/renderer/index.html'
     expect(isAppUrl(file, packaged)).toBe(true)
     expect(isAppUrl('file:///etc/passwd', packaged)).toBe(false)
   })

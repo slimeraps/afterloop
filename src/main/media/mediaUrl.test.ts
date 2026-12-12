@@ -29,17 +29,17 @@ describe('media URLs', () => {
 
 describe('isServable', () => {
   const policy = {
-    roots: ['/Users/cody/Movies/ChannelDeck/Clips/'],
+    roots: ['/Users/cody/Movies/Afterloop/Clips/'],
     isAllowedFile: (p: string) => p === '/Users/cody/Desktop/upload.mov'
   }
 
   it('serves media inside allowed roots or explicitly allowed files', () => {
-    expect(isServable('/Users/cody/Movies/ChannelDeck/Clips/me/2026/a.mp4', policy)).toBe(true)
+    expect(isServable('/Users/cody/Movies/Afterloop/Clips/me/2026/a.mp4', policy)).toBe(true)
     expect(isServable('/Users/cody/Desktop/upload.mov', policy)).toBe(true)
   })
 
   it('serves sticker images (GIF, WebP) in a root, but no other file types', () => {
-    const root = '/Users/cody/Movies/ChannelDeck/Clips/'
+    const root = '/Users/cody/Movies/Afterloop/Clips/'
     expect(isServable(`${root}a.gif`, policy)).toBe(true)
     expect(isServable(`${root}a.webp`, policy)).toBe(true)
     expect(isServable(`${root}notes.txt`, policy)).toBe(false)
@@ -48,10 +48,10 @@ describe('isServable', () => {
 
   it('refuses everything else', () => {
     expect(isServable('/Users/cody/Desktop/other.mov', policy)).toBe(false)
-    expect(isServable('/Users/cody/Movies/ChannelDeck/Clips/../../secret.mp4', policy)).toBe(false)
-    expect(isServable('/Users/cody/Movies/ChannelDeck/ClipsEvil/a.mp4', policy)).toBe(false)
-    expect(isServable('/Users/cody/Movies/ChannelDeck/Clips/me/notes.txt', policy)).toBe(false)
-    expect(isServable('/Users/cody/Movies/ChannelDeck/Clips/me/data.db', policy)).toBe(false)
+    expect(isServable('/Users/cody/Movies/Afterloop/Clips/../../secret.mp4', policy)).toBe(false)
+    expect(isServable('/Users/cody/Movies/Afterloop/ClipsEvil/a.mp4', policy)).toBe(false)
+    expect(isServable('/Users/cody/Movies/Afterloop/Clips/me/notes.txt', policy)).toBe(false)
+    expect(isServable('/Users/cody/Movies/Afterloop/Clips/me/data.db', policy)).toBe(false)
   })
 })
 

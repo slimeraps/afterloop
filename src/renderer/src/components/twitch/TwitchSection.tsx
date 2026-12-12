@@ -188,7 +188,7 @@ function TwitchRow({
             <span>{pct}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded bg-muted">
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-brand transition-[width]" style={{ width: `${pct}%` }} />
           </div>
         </div>
       ) : null}
@@ -216,7 +216,7 @@ export function TwitchSection(): React.JSX.Element {
         <div>
           <h2 className="text-base font-semibold">Twitch accounts</h2>
           <p className="text-sm text-muted-foreground">
-            Channels whose clips ChannelDeck banks and autoposts.
+            Channels whose clips Afterloop banks and autoposts.
           </p>
         </div>
         {configured ? (
@@ -260,7 +260,7 @@ export function TwitchSection(): React.JSX.Element {
           <AlertDialogHeader>
             <AlertDialogTitle>Remove {removing?.displayName}?</AlertDialogTitle>
             <AlertDialogDescription>
-              ChannelDeck stops syncing this channel and forgets its clips. Downloaded files stay in
+              Afterloop stops syncing this channel and forgets its clips. Downloaded files stay in
               your clip folder, and videos already on YouTube aren’t touched. Posts made from its
               clips that aren’t uploaded yet need to be unscheduled first.
             </AlertDialogDescription>

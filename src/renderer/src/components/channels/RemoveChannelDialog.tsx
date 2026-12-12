@@ -74,8 +74,8 @@ export function RemoveChannelDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>Remove {account.channelTitle}?</AlertDialogTitle>
           <AlertDialogDescription>
-            ChannelDeck signs out of this channel and revokes its access at Google. Videos already
-            on YouTube stay exactly as they are. You can add the channel again later.
+            Afterloop signs out of this channel and revokes its access at Google. Videos already on
+            YouTube stay exactly as they are. You can add the channel again later.
           </AlertDialogDescription>
         </AlertDialogHeader>
 

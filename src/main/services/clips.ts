@@ -10,7 +10,7 @@ import type { MediaAccess } from '../media/access'
 import type { ProbeResult } from '../media/ffprobe'
 import { mediaUrl } from '../media/mediaUrl'
 
-/** The Clips page: search the bank, and bulk actions on selected clips. */
+/** The Content Library page: search the bank, and bulk actions on selected clips. */
 
 export interface ClipsServiceDeps {
   repos: Repos

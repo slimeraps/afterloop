@@ -15,10 +15,10 @@ import {
 export const PAGE_IDS = [
   'queue',
   'calendar',
-  'analytics',
+  'autopost',
   'clips',
   'editor',
-  'autopost',
+  'analytics',
   'channels',
   'templates',
   'settings',
@@ -26,8 +26,16 @@ export const PAGE_IDS = [
 ] as const
 export type PageId = (typeof PAGE_IDS)[number]
 
+/** The sidebar's headings, in order. */
+export const PAGE_GROUPS = [
+  { id: 'publishing', label: 'Publishing' },
+  { id: 'workspace', label: 'Workspace' },
+  { id: 'management', label: 'Management' }
+] as const
+
 export interface PageDef {
   id: PageId
+  group: (typeof PAGE_GROUPS)[number]['id']
   label: string
   icon: LucideIcon
   /** Empty-state copy shown until the page's phase lands. */
@@ -42,6 +50,7 @@ export interface PageDef {
 export const PAGES: readonly PageDef[] = [
   {
     id: 'queue',
+    group: 'publishing',
     label: 'Queue',
     icon: ListVideo,
     emptyTitle: 'Nothing in the queue yet',
@@ -52,7 +61,8 @@ export const PAGES: readonly PageDef[] = [
   },
   {
     id: 'calendar',
-    label: 'Calendar',
+    group: 'publishing',
+    label: 'Schedule',
     icon: CalendarDays,
     emptyTitle: 'Nothing scheduled',
     emptyBody:
@@ -61,7 +71,40 @@ export const PAGES: readonly PageDef[] = [
     offersNewPost: true
   },
   {
+    id: 'autopost',
+    group: 'publishing',
+    label: 'Automation',
+    icon: Zap,
+    emptyTitle: 'No autopost rules',
+    emptyBody:
+      'Rules turn banked clips into Shorts or videos on the daily time slots you pick, with review before upload by default.',
+    phase: 7,
+    offersNewPost: false
+  },
+  {
+    id: 'clips',
+    group: 'workspace',
+    label: 'Content Library',
+    icon: Clapperboard,
+    emptyTitle: 'No clips banked yet',
+    emptyBody:
+      'Connect a Twitch account and Afterloop saves every clip to disk, sorted oldest to newest, and keeps it in sync daily.',
+    phase: 6,
+    offersNewPost: false
+  },
+  {
+    id: 'editor',
+    group: 'workspace',
+    label: 'Editor',
+    icon: Scissors,
+    emptyTitle: 'Edit a video',
+    emptyBody: 'Trim, cut and join clips, switch layouts, and render the result.',
+    phase: 11,
+    offersNewPost: false
+  },
+  {
     id: 'analytics',
+    group: 'management',
     label: 'Analytics',
     icon: BarChart3,
     emptyTitle: 'No analytics yet',
@@ -71,37 +114,9 @@ export const PAGES: readonly PageDef[] = [
     offersNewPost: false
   },
   {
-    id: 'clips',
-    label: 'Clips',
-    icon: Clapperboard,
-    emptyTitle: 'No clips banked yet',
-    emptyBody:
-      'Connect a Twitch account and ChannelDeck saves every clip to disk, sorted oldest to newest, and keeps it in sync daily.',
-    phase: 6,
-    offersNewPost: false
-  },
-  {
-    id: 'editor',
-    label: 'Editor',
-    icon: Scissors,
-    emptyTitle: 'Edit a video',
-    emptyBody: 'Trim, cut and join clips, switch layouts, and render the result.',
-    phase: 11,
-    offersNewPost: false
-  },
-  {
-    id: 'autopost',
-    label: 'Autopost',
-    icon: Zap,
-    emptyTitle: 'No autopost rules',
-    emptyBody:
-      'Rules turn banked clips into Shorts or videos on the daily time slots you pick, with review before upload by default.',
-    phase: 7,
-    offersNewPost: false
-  },
-  {
     id: 'channels',
-    label: 'Channels',
+    group: 'management',
+    label: 'Connected Accounts',
     icon: MonitorPlay,
     emptyTitle: 'No channels connected',
     emptyBody:
@@ -111,6 +126,7 @@ export const PAGES: readonly PageDef[] = [
   },
   {
     id: 'templates',
+    group: 'management',
     label: 'Templates',
     icon: FileText,
     emptyTitle: 'No templates or series',
@@ -121,6 +137,7 @@ export const PAGES: readonly PageDef[] = [
   },
   {
     id: 'settings',
+    group: 'management',
     label: 'Settings',
     icon: Settings,
     emptyTitle: 'Settings',
@@ -130,6 +147,7 @@ export const PAGES: readonly PageDef[] = [
   },
   {
     id: 'health',
+    group: 'management',
     label: 'Health',
     icon: HeartPulse,
     emptyTitle: 'Health',

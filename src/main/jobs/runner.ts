@@ -120,7 +120,7 @@ export function createJobRunner(deps: RunnerDeps): JobRunner {
     async stop() {
       if (timer) clearInterval(timer)
       timer = null
-      controller.abort(new Error('ChannelDeck is quitting'))
+      controller.abort(new Error('Afterloop is quitting'))
       await Promise.allSettled([...active.values()].flatMap((m) => [...m.values()]))
     },
     kick: () => tick('kick'),

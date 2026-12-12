@@ -119,7 +119,7 @@ const backupPost = z.object({
 })
 
 export const backupSchema = z.object({
-  app: z.literal('ChannelDeck'),
+  app: z.string(),
   format: z.literal(BACKUP_FORMAT),
   exportedAt: z.string(),
   /** Partial so a backup from an older version (fewer settings) still imports. */

@@ -44,7 +44,7 @@ export async function startProject(spec: EditSpec, name?: string): Promise<void>
 }
 
 /**
- * Banked clips as a new project, joined oldest first (Clips page: Edit… / Edit together…).
+ * Banked clips as a new project, joined oldest first (Content Library page: Edit… / Edit together…).
  * Clips that aren't on disk are left out.
  */
 export async function editClips(

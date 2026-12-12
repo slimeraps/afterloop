@@ -14,7 +14,7 @@ const defaults = defaultSettings({ homeDir: '/Users/test' })
 describe('settings store', () => {
   it('returns defaults when nothing is stored', () => {
     expect(t.repos.settings.get()).toEqual(defaults)
-    expect(defaults.clipsRoot).toBe('/Users/test/Movies/ChannelDeck/Clips')
+    expect(defaults.clipsRoot).toBe('/Users/test/Movies/Afterloop/Clips')
     expect(defaults.dailySyncTime).toBe('04:00')
     expect(defaults.uploadConcurrency).toBe(1)
     expect(defaults.dryRun).toBe(false)

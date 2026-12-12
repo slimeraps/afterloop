@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 
 /**
  * A fake Google for tests: the OAuth token and revoke endpoints and the bits of the YouTube
- * Data API ChannelDeck calls. Tests change `state` to script behaviour.
+ * Data API Afterloop calls. Tests change `state` to script behaviour.
  */
 
 export const TOKEN_URL = 'https://oauth2.googleapis.com/token'

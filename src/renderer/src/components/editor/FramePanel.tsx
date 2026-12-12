@@ -32,7 +32,7 @@ export function FramePanel({ spec, index }: { spec: EditSpec; index: number }): 
             <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <input
                 type="checkbox"
-                className="size-3.5 accent-primary"
+                className="size-3.5 accent-brand"
                 checked={everyPiece}
                 onChange={(e) => setEveryPiece(e.target.checked)}
               />
@@ -66,7 +66,7 @@ export function FramePanel({ spec, index }: { spec: EditSpec; index: number }): 
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
-          className="size-4 accent-primary"
+          className="size-4 accent-brand"
           checked={moving}
           onChange={(e) =>
             now(

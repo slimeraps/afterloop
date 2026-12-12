@@ -33,7 +33,7 @@ import { explainAnalyticsError } from './analytics'
  *    and whether YouTube counts each video as a Short (one call per 200 videos).
  * 3. For the best and worst groups only: each video's retention curve (one call per video;
  *    the API takes a single video there) and its traffic sources (one call per batch).
- * 4. What ChannelDeck knows about its own posts (autopost, game, layout, captions, clip).
+ * 4. What Afterloop knows about its own posts (autopost, game, layout, captions, clip).
  *
  * The comparison itself is pure (domain/insights). Step 3 is best-effort: if YouTube refuses
  * it, the report still comes back, with a note. Cached for an hour.
@@ -110,7 +110,7 @@ export function createInsightsService(deps: InsightsDeps) {
       const channel = (await api.channelsMine()).find((c) => c.channelId === channelId)
       if (!channel?.uploadsPlaylistId) {
         throw new UserFacingError(
-          'YouTube didn’t return this channel’s uploads. Sign in to the channel again on the Channels page, then try again.'
+          'YouTube didn’t return this channel’s uploads. Sign in to the channel again on the Connected Accounts page, then try again.'
         )
       }
       const ids = await api.playlistVideoIds(channel.uploadsPlaylistId, MAX_UPLOADS)
@@ -162,7 +162,7 @@ export function createInsightsService(deps: InsightsDeps) {
           rows = tableRows(await api.query({ ...range, ...attempt }))
           if (n > 0) {
             notes.add(
-              'YouTube didn’t say which videos are Shorts, so a video ChannelDeck didn’t post counts as a Short when it’s 3 minutes or less.'
+              'YouTube didn’t say which videos are Shorts, so a video Afterloop didn’t post counts as a Short when it’s 3 minutes or less.'
             )
           }
           break
@@ -294,7 +294,7 @@ export function createInsightsService(deps: InsightsDeps) {
     }
   }
 
-  /** What ChannelDeck knows about the videos it uploaded, by YouTube video id. */
+  /** What Afterloop knows about the videos it uploaded, by YouTube video id. */
   function ownPosts(accountId: number): Map<string, OwnPost> {
     const map = new Map<string, OwnPost>()
     for (const post of repos.posts.list({ accountId })) {
@@ -304,7 +304,7 @@ export function createInsightsService(deps: InsightsDeps) {
       const clip = post.clipId ? repos.clips.get(post.clipId) : undefined
       map.set(post.youtubeVideoId, {
         postId: post.id,
-        source: post.ruleId !== null ? 'autopost' : 'channeldeck',
+        source: post.ruleId !== null ? 'autopost' : 'afterloop',
         game: clip?.gameName ?? null,
         layout: edit
           ? (edit.segments[0]?.layout?.kind ?? null)

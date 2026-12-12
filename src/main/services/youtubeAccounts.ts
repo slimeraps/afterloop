@@ -90,7 +90,7 @@ export function createYouTubeAccountsService(deps: YouTubeAccountsDeps) {
     }
     if (!config) {
       throw new UserFacingError(
-        'Import your Google client file first (Channels page or Settings → Import Google client file).'
+        'Import your Google client file first (Connected Accounts page or Settings → Import Google client file).'
       )
     }
     return config
@@ -565,7 +565,7 @@ export function createYouTubeAccountsService(deps: YouTubeAccountsDeps) {
         }
       }
 
-      // Revoke the token so ChannelDeck's access to the channel ends at Google too.
+      // Revoke the token so Afterloop's access to the channel ends at Google too.
       let revoked = false
       if (account.encRefreshToken) {
         try {

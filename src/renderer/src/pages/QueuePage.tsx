@@ -189,7 +189,7 @@ function UploadProgress({ post }: { post: PostListItem }): React.JSX.Element {
   return (
     <div className="flex items-center gap-2">
       <div className="h-1.5 flex-1 overflow-hidden rounded bg-muted">
-        <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-brand transition-[width]" style={{ width: `${pct}%` }} />
       </div>
       <span className="text-[11px] text-muted-foreground tabular-nums">{pct}%</span>
     </div>
@@ -566,7 +566,7 @@ export function QueuePage(): React.JSX.Element {
                   key={post.id}
                   className={cn(
                     'group cursor-default border-t hover:bg-muted/30',
-                    isSelected && 'bg-primary/5 hover:bg-primary/10'
+                    isSelected && 'bg-brand/5 hover:bg-brand/10'
                   )}
                   onDoubleClick={() => editable && openEditPost(post.id)}
                 >
@@ -581,7 +581,7 @@ export function QueuePage(): React.JSX.Element {
                       className={cn(
                         'flex size-5 items-center justify-center rounded border transition-opacity',
                         isSelected
-                          ? 'border-primary bg-primary text-primary-foreground'
+                          ? 'border-brand bg-primary text-primary-foreground'
                           : 'border-muted-foreground/50',
                         !isSelected &&
                           selectedRows.length === 0 &&

@@ -61,7 +61,7 @@ function Bar({ used, max }: { used: number; max: number }): React.JSX.Element {
       <div
         className={cn(
           'h-full',
-          pct >= 100 ? 'bg-red-500' : pct >= 80 ? 'bg-amber-500' : 'bg-primary'
+          pct >= 100 ? 'bg-red-500' : pct >= 80 ? 'bg-amber-500' : 'bg-brand'
         )}
         style={{ width: `${pct}%` }}
       />

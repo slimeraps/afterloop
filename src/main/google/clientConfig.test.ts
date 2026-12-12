@@ -7,7 +7,7 @@ import { clientIdHint, createClientConfigStore, parseClientFile } from './client
 const desktop = JSON.stringify({
   installed: {
     client_id: '1234567890-abcdefghijklmnop.apps.googleusercontent.com',
-    project_id: 'channeldeck-1234',
+    project_id: 'afterloop-1234',
     auth_uri: 'https://accounts.google.com/o/oauth2/auth',
     token_uri: 'https://oauth2.googleapis.com/token',
     client_secret: 'GOCSPX-abc',
@@ -20,7 +20,7 @@ describe('parseClientFile', () => {
     expect(parseClientFile(desktop)).toEqual({
       clientId: '1234567890-abcdefghijklmnop.apps.googleusercontent.com',
       clientSecret: 'GOCSPX-abc',
-      projectId: 'channeldeck-1234'
+      projectId: 'afterloop-1234'
     })
   })
 
@@ -54,7 +54,7 @@ describe('client config store', () => {
     const store = createClientConfigStore(dir)
     expect(store.load()).toBeNull()
     store.save(desktop)
-    expect(store.load()?.projectId).toBe('channeldeck-1234')
+    expect(store.load()?.projectId).toBe('afterloop-1234')
     expect(statSync(join(dir, 'google-client.json')).mode & 0o777).toBe(0o600)
     store.remove()
     expect(store.load()).toBeNull()

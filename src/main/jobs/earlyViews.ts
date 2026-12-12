@@ -13,7 +13,7 @@ import type { JobType } from './runner'
 
 /**
  * Early views: saves each new public upload's view count at 1 h, 3 h, 6 h, 12 h, 24 h, 48 h and
- * 7 days after it went public, for every connected channel (uploads made outside ChannelDeck
+ * 7 days after it went public, for every connected channel (uploads made outside Afterloop
  * too). Every 30 minutes it reads the channel's newest 50 uploads (playlistItems.list, 1 unit)
  * and, only when a video is new or has a milestone due, their statistics (videos.list, 1 unit
  * per 50). About 50–60 units a day per channel.

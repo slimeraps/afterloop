@@ -1,1 +1,1 @@
-export const APP_NAME = 'ChannelDeck'
+export const APP_NAME = 'Afterloop'

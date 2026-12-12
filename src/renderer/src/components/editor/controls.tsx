@@ -39,7 +39,7 @@ export function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         onPointerUp={onCommit}
         onKeyUp={onCommit}
-        className="w-full accent-primary"
+        className="w-full accent-brand"
       />
     </label>
   )

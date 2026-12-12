@@ -157,7 +157,7 @@ export function ChannelRow({
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
-            Calendar color
+            Schedule color
           </DropdownMenuLabel>
           <div className="flex gap-1.5 px-2 pb-2">
             {CHANNEL_COLORS.map((color) => (

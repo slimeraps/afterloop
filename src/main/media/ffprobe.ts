@@ -57,7 +57,7 @@ export function parseProbeJson(
   const video = json.streams?.find((s) => s.codec_type === 'video' && s.width && s.height)
   if (!video?.width || !video.height) {
     throw new UserFacingError(
-      `${basename(file.path)} doesn't contain a video track ChannelDeck can read.`
+      `${basename(file.path)} doesn't contain a video track Afterloop can read.`
     )
   }
   const rotationRaw =
@@ -70,7 +70,7 @@ export function parseProbeJson(
 
   const durationSec = Number(json.format?.duration ?? video.duration ?? 0)
   if (!Number.isFinite(durationSec) || durationSec <= 0) {
-    throw new UserFacingError(`ChannelDeck couldn't read the length of ${basename(file.path)}.`)
+    throw new UserFacingError(`Afterloop couldn't read the length of ${basename(file.path)}.`)
   }
 
   return {
@@ -118,7 +118,7 @@ export async function probeVideo(path: string): Promise<ProbeResult> {
       { maxBuffer: 10 * 1024 * 1024, timeout: 30_000 }
     ))
   } catch (error) {
-    throw new UserFacingError(`ChannelDeck couldn't read ${basename(path)}. Is it a video file?`, {
+    throw new UserFacingError(`Afterloop couldn't read ${basename(path)}. Is it a video file?`, {
       cause: error
     })
   }
@@ -139,13 +139,13 @@ export async function probeImage(path: string): Promise<{ width: number; height:
       { maxBuffer: 1024 * 1024, timeout: 15_000 }
     ))
   } catch (error) {
-    throw new UserFacingError(`ChannelDeck couldn't read ${basename(path)}. Is it an image?`, {
+    throw new UserFacingError(`Afterloop couldn't read ${basename(path)}. Is it an image?`, {
       cause: error
     })
   }
   const stream = (JSON.parse(stdout) as FfprobeJson).streams?.[0]
   if (!stream?.width || !stream.height) {
-    throw new UserFacingError(`${basename(path)} doesn't look like an image ChannelDeck can use.`)
+    throw new UserFacingError(`${basename(path)} doesn't look like an image Afterloop can use.`)
   }
   return { width: stream.width, height: stream.height }
 }

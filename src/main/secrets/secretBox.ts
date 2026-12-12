@@ -18,7 +18,7 @@ export class SecretsUnavailableError extends Error {
 
   constructor() {
     super(
-      'Secure storage is not available, so ChannelDeck cannot store sign-in tokens. ' +
+      'Secure storage is not available, so Afterloop cannot store sign-in tokens. ' +
         'Make sure you are signed in to macOS and the login Keychain is unlocked.'
     )
     this.name = 'SecretsUnavailableError'

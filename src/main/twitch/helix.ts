@@ -1,7 +1,7 @@
 import { abortableSleep } from '../jobs/retry'
 
 /**
- * A small typed client for the Twitch Helix endpoints ChannelDeck uses.
+ * A small typed client for the Twitch Helix endpoints Afterloop uses.
  * https://dev.twitch.tv/docs/api/reference (checked 2026-11-12)
  *
  * Every call sends Client-Id and a Bearer user token. Rate limits: reads Ratelimit-Remaining

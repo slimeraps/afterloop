@@ -16,7 +16,7 @@ export interface GlossaryEntry {
 export const EVENT_GLOSSARY = {
   'app.start': {
     label: 'App started',
-    explanation: 'ChannelDeck opened and its database was ready.'
+    explanation: 'Afterloop opened and its database was ready.'
   },
 
   'post.created': {
@@ -33,7 +33,7 @@ export const EVENT_GLOSSARY = {
     explanation:
       'You asked for a public or unlisted video, but YouTube made it private. That usually means the Google Cloud project hasn’t passed YouTube’s API audit yet.',
     check:
-      'Change the video’s visibility in YouTube Studio. ChannelDeck won’t retry this one by itself.'
+      'Change the video’s visibility in YouTube Studio. Afterloop won’t retry this one by itself.'
   },
   'post.missed': {
     label: 'Publish time passed',
@@ -51,7 +51,7 @@ export const EVENT_GLOSSARY = {
 
   'clips.sync': {
     label: 'Clips synced',
-    explanation: 'ChannelDeck checked Twitch for new clips and refreshed the view counts.'
+    explanation: 'Afterloop checked Twitch for new clips and refreshed the view counts.'
   },
   'clips.backfill_done': {
     label: 'Clip history loaded',
@@ -60,7 +60,7 @@ export const EVENT_GLOSSARY = {
   'clips.sync_failed': {
     label: 'Clip sync failed',
     explanation:
-      'ChannelDeck couldn’t get clips from Twitch. It tries again on its own after a wait.',
+      'Afterloop couldn’t get clips from Twitch. It tries again on its own after a wait.',
     check:
       'Check your internet connection and that the Twitch account still shows “Signed in” in the Channels tile.'
   },

@@ -307,9 +307,9 @@ export const TRAITS: readonly Trait[] = [
     phrase: (s) =>
       s === 'autopost'
         ? 'autoposts'
-        : s === 'channeldeck'
-          ? 'posted from the ChannelDeck editor'
-          : 'uploaded outside ChannelDeck'
+        : s === 'afterloop'
+          ? 'posted from the Afterloop editor'
+          : 'uploaded outside Afterloop'
   },
   {
     kind: 'category',
@@ -658,7 +658,7 @@ const TIME_SLOTS = [
 
 const SOURCE_LABELS: Record<string, string> = {
   autopost: 'Autoposts',
-  channeldeck: 'ChannelDeck editor',
+  afterloop: 'Afterloop editor',
   outside: 'Uploaded elsewhere'
 }
 
@@ -1491,7 +1491,7 @@ export function claudePrompt(
     '',
     breakdownLines(analysis.breakdowns),
     '',
-    '## Simple counts ChannelDeck already worked out (check them, don’t just repeat them)',
+    '## Simple counts Afterloop already worked out (check them, don’t just repeat them)',
     '',
     'Summary:',
     ...analysis.summary.map((line) => `- ${line}`),

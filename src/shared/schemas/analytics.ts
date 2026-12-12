@@ -48,7 +48,7 @@ export const analyticsVideoSchema = z.object({
   /** The channel the video belongs to. */
   accountId: z.number().int(),
   title: z.string().nullable(),
-  /** The ChannelDeck post that uploaded it, if any. */
+  /** The Afterloop post that uploaded it, if any. */
   postId: z.string().nullable(),
   views: z.number(),
   minutesWatched: z.number(),

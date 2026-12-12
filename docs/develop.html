@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Develop · ChannelDeck</title>
+    <title>Develop · Afterloop</title>
     <meta
       name="description"
-      content="Build ChannelDeck from source: commands, stack, layout and the self-test."
+      content="Build Afterloop from source: commands, stack, layout and the self-test."
     />
-    <meta name="theme-color" content="#10151d" />
+    <meta name="theme-color" content="#0d0d12" />
     <link rel="icon" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <nav class="site-nav" aria-label="Site">
       <div class="inner">
-        <a class="logo" href="index.html" aria-label="ChannelDeck home">
-          <img src="img/mark.svg" alt="" width="29" height="30" />
-          <img src="img/wordmark.svg" alt="ChannelDeck" width="125" height="17" />
+        <a class="logo" href="index.html" aria-label="Afterloop home">
+          <img src="img/logo.svg" alt="Afterloop" width="145" height="26" />
         </a>
         <ul>
           <li><a href="features.html">Features</a></li>
@@ -33,8 +32,8 @@
     <main>
       <h1>Develop</h1>
       <p class="lede">
-        ChannelDeck's source code is public on
-        <a href="https://github.com/slimeraps/channeldeck">GitHub</a>. You can run it from source,
+        Afterloop's source code is public on
+        <a href="https://github.com/slimeraps/afterloop">GitHub</a>. You can run it from source,
         build your own copy, and read how it's put together.
       </p>
 
@@ -44,8 +43,8 @@
         recommended), and the Xcode Command Line Tools for git (<code>xcode-select --install</code
         >).
       </p>
-      <pre><code>git clone https://github.com/slimeraps/channeldeck.git
-cd channeldeck
+      <pre><code>git clone https://github.com/slimeraps/afterloop.git
+cd afterloop
 npm install
 npm run dev</code></pre>
       <p>
@@ -113,9 +112,9 @@ npm run dev</code></pre>
       <p>
         Scheduling, time slots, clip picking, templates, quota and error handling are pure functions
         with their own tests. The plan the app was built from is in
-        <a href="https://github.com/slimeraps/channeldeck/blob/main/PLAN.md">PLAN.md</a>, and the
+        <a href="https://github.com/slimeraps/afterloop/blob/main/PLAN.md">PLAN.md</a>, and the
         working notes are in
-        <a href="https://github.com/slimeraps/channeldeck/blob/main/CLAUDE.md">CLAUDE.md</a>.
+        <a href="https://github.com/slimeraps/afterloop/blob/main/CLAUDE.md">CLAUDE.md</a>.
       </p>
 
       <h2>Security</h2>
@@ -137,7 +136,7 @@ npm run dev</code></pre>
       <h2>Build the app</h2>
       <pre><code>npm run dist</code></pre>
       <p>
-        This makes <code>release/ChannelDeck-&lt;version&gt;-arm64.dmg</code> (Apple Silicon, ad-hoc
+        This makes <code>release/Afterloop-&lt;version&gt;-arm64.dmg</code> (Apple Silicon, ad-hoc
         signed, not notarized) and the app itself in <code>release/mac-arm64/</code>.
       </p>
       <p>
@@ -146,23 +145,23 @@ npm run dev</code></pre>
         ffprobe, renders a vertical version, and runs a Dry Run upload. It exits 0 when everything
         works:
       </p>
-      <pre><code>CHANNELDECK_SELF_TEST="$(mktemp -d)" release/mac-arm64/ChannelDeck.app/Contents/MacOS/ChannelDeck</code></pre>
+      <pre><code>AFTERLOOP_SELF_TEST="$(mktemp -d)" release/mac-arm64/Afterloop.app/Contents/MacOS/Afterloop</code></pre>
 
       <h2>Questions and bugs</h2>
       <p>
         Questions, bug reports and ideas are welcome in
-        <a href="https://github.com/slimeraps/channeldeck/issues">GitHub Issues</a>.
+        <a href="https://github.com/slimeraps/afterloop/issues">GitHub Issues</a>.
       </p>
 
       <footer>
         <p>
           <a href="privacy.html">Privacy policy</a> ·
-          <a href="https://github.com/slimeraps/channeldeck">GitHub</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/releases">Releases</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/issues">Questions and bugs</a>
+          <a href="https://github.com/slimeraps/afterloop">GitHub</a> ·
+          <a href="https://github.com/slimeraps/afterloop/releases">Releases</a> ·
+          <a href="https://github.com/slimeraps/afterloop/issues">Questions and bugs</a>
         </p>
         <p>
-          ChannelDeck is a personal project. It isn't made by or affiliated with YouTube, Google or
+          Afterloop is a personal project. It isn't made by or affiliated with YouTube, Google or
           Twitch.
         </p>
       </footer>

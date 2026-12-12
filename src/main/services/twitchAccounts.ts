@@ -66,7 +66,9 @@ export function createTwitchAccountsService(deps: TwitchAccountsDeps) {
   async function clientConfig(): Promise<{ clientId: string; clientSecret: string | null }> {
     const clientId = repos.settings.getKey('twitchClientId')
     if (!clientId) {
-      throw new UserFacingError('Add your Twitch app’s Client ID first (Channels page → Twitch).')
+      throw new UserFacingError(
+        'Add your Twitch app’s Client ID first (Connected Accounts page → Twitch).'
+      )
     }
     const enc = repos.settings.getSecret(SECRET_NAME)
     return { clientId, clientSecret: enc ? await secrets.decrypt(enc) : null }
@@ -111,7 +113,7 @@ export function createTwitchAccountsService(deps: TwitchAccountsDeps) {
       if (error instanceof TwitchAuthError && (error.status === 400 || error.status === 401)) {
         markNeedsReauth(account, error.message)
         throw new UserFacingError(
-          `${account.displayName}'s Twitch sign-in expired or was revoked. Click Reconnect on the Channels page.`,
+          `${account.displayName}'s Twitch sign-in expired or was revoked. Click Reconnect on the Connected Accounts page.`,
           { cause: error }
         )
       }
@@ -235,7 +237,7 @@ export function createTwitchAccountsService(deps: TwitchAccountsDeps) {
           await helix.getClipDownloads({
             editorId: who.userId,
             broadcasterId: broadcaster.id,
-            clipIds: ['ChannelDeckEditorCheck']
+            clipIds: ['AfterloopEditorCheck']
           })
         } catch (error) {
           if (error instanceof TwitchHttpError && error.status === 403) {

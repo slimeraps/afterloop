@@ -383,7 +383,7 @@ export const postSteps = sqliteTable(
 /**
  * Early views: a new upload's view count at fixed points after it went public (1 h, 3 h, …,
  * 7 days; EARLY_MILESTONES), for every public upload on a connected channel, not only
- * ChannelDeck's. One row per video and milestone; a milestone missed while the Mac was off
+ * Afterloop's. One row per video and milestone; a milestone missed while the Mac was off
  * is skipped rather than recorded late.
  */
 export const videoSnapshots = sqliteTable(

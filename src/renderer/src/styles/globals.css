@@ -3,10 +3,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn/ui theme tokens (zinc). ChannelDeck runs dark by default: <html class="dark">. */
+/* shadcn/ui theme tokens (zinc). Afterloop is dark only: <html class="dark">. */
 :root {
   --radius: 0.625rem;
-  --brand: #e46f9d;
+  --brand: #8b5cf6;
+  --brand-soft: #6d28d9;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -35,38 +36,41 @@
   --sidebar-ring: oklch(0.705 0.015 286.067);
 }
 
-/* Brand palette (design/logo/brand-sheet.webp): ink #10151d, slate #263241, mist #f5f7fa.
-   --brand is the logo pink #ffa6c9 (also BRAND_MARK in scripts/draw-icons.swift); the UI's
-   pink (--primary: buttons, focus rings, current page) is a step darker, #f292b8, so the
-   logo stands out from the controls around it. */
+/* Afterloop brand. --brand marks (logo, progress, selection) use the primary violet; filled
+   controls use the deeper one so white text passes contrast; accent text and focus rings on dark
+   use the soft one (--brand-soft). Borders around inputs are light enough to see (3:1). */
 .dark {
-  --brand: #ffa6c9;
-  --background: #10151d;
-  --foreground: #f5f7fa;
-  --card: #161d28;
-  --card-foreground: #f5f7fa;
-  --popover: #161d28;
-  --popover-foreground: #f5f7fa;
-  --primary: #f292b8;
-  --primary-foreground: #10151d;
-  --secondary: #263241;
-  --secondary-foreground: #f5f7fa;
-  --muted: #263241;
-  --muted-foreground: #95a1b3;
-  --accent: #263241;
-  --accent-foreground: #f5f7fa;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(245 247 250 / 9%);
-  --input: rgb(245 247 250 / 14%);
-  --ring: rgb(242 146 184 / 60%);
-  --sidebar: #0c1017;
-  --sidebar-foreground: #f5f7fa;
-  --sidebar-primary: #f292b8;
-  --sidebar-primary-foreground: #10151d;
-  --sidebar-accent: #1c2532;
-  --sidebar-accent-foreground: #f5f7fa;
-  --sidebar-border: rgb(245 247 250 / 7%);
-  --sidebar-ring: rgb(242 146 184 / 60%);
+  --brand: #8b5cf6;
+  --brand-soft: #a78bfa;
+  --background: #0d0d12;
+  --foreground: #f7f7fa;
+  --card: #16161f;
+  --card-foreground: #f7f7fa;
+  --popover: #1e1e2a;
+  --popover-foreground: #f7f7fa;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --secondary: #1e1e2a;
+  --secondary-foreground: #f7f7fa;
+  --muted: #1e1e2a;
+  --muted-foreground: #a1a1aa;
+  --accent: #272733;
+  --accent-foreground: #f7f7fa;
+  --destructive: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --border: #272733;
+  --input: #686876;
+  --ring: #a78bfa;
+  --sidebar: #16161f;
+  --sidebar-foreground: #f7f7fa;
+  --sidebar-primary: #6d28d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #272733;
+  --sidebar-accent-foreground: #f7f7fa;
+  --sidebar-border: #272733;
+  --sidebar-ring: #a78bfa;
 }
 
 @theme inline {
@@ -75,6 +79,13 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-sans:
+    'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -114,8 +125,12 @@
   }
   body {
     @apply bg-background text-foreground antialiased select-none;
-    font-family:
-      -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  [data-slot='dialog-title'] {
+    font-family: var(--font-heading);
   }
   input,
   textarea,

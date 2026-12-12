@@ -27,9 +27,9 @@ const EXPECTED_TABLES = [
 
 const dirs: string[] = []
 function tempDbFile(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'channeldeck-db-'))
+  const dir = mkdtempSync(join(tmpdir(), 'afterloop-db-'))
   dirs.push(dir)
-  return join(dir, 'channeldeck.db')
+  return join(dir, 'afterloop.db')
 }
 
 afterEach(() => {
@@ -109,7 +109,7 @@ describe('openDatabase', () => {
 
   it('keeps child rows when a migration rebuilds a parent table', () => {
     // A copy of the migrations folder that stops before 0002 (which rebuilds `posts`).
-    const dir = mkdtempSync(join(tmpdir(), 'channeldeck-mig-'))
+    const dir = mkdtempSync(join(tmpdir(), 'afterloop-mig-'))
     dirs.push(dir)
     const partial = join(dir, 'drizzle')
     cpSync(MIGRATIONS_FOLDER, partial, { recursive: true })
@@ -149,7 +149,7 @@ describe('openDatabase', () => {
     upgraded.close()
   })
   it('gives existing Twitch channels distinct colors when adding the color column', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'channeldeck-mig-'))
+    const dir = mkdtempSync(join(tmpdir(), 'afterloop-mig-'))
     dirs.push(dir)
     const partial = join(dir, 'drizzle')
     cpSync(MIGRATIONS_FOLDER, partial, { recursive: true })

@@ -5,7 +5,7 @@ import { redact } from './redact'
 
 /**
  * The only logger the main process uses. Every message passes through `redact` before
- * reaching any transport, so tokens and secrets never land in ~/Library/Logs/ChannelDeck.
+ * reaching any transport, so tokens and secrets never land in ~/Library/Logs/Afterloop.
  */
 export const logger = log
 
@@ -15,7 +15,7 @@ export function initLogger(): void {
   if (initialized) return
   initialized = true
 
-  // app.getPath('logs') is ~/Library/Logs/ChannelDeck on macOS (app name set in index.ts).
+  // app.getPath('logs') is ~/Library/Logs/Afterloop on macOS (app name set in index.ts).
   log.transports.file.resolvePathFn = () => join(app.getPath('logs'), 'main.log')
   log.transports.file.level = 'info'
   log.transports.file.maxSize = 5 * 1024 * 1024

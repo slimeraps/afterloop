@@ -17,7 +17,7 @@ export const TAKING_OFF_RATIO = 2
 /** Under 40% of the typical views. */
 export const SLOW_RATIO = 0.4
 
-/** Shorts are at most 3 minutes; without a ChannelDeck post to ask, length decides. */
+/** Shorts are at most 3 minutes; without an Afterloop post to ask, length decides. */
 export const SHORT_MAX_SEC = 180
 
 /**
@@ -43,7 +43,7 @@ export function dueMilestones(age: number, saved: ReadonlySet<number>): number[]
   )
 }
 
-/** When the video went public: YouTube's time, or a ChannelDeck post's publish time if later. */
+/** When the video went public: YouTube's time, or an Afterloop post's publish time if later. */
 export function publicSince(youtubePublishedAt: string, postPublishAtUtc: string | null): string {
   if (!postPublishAtUtc) return youtubePublishedAt
   return Date.parse(postPublishAtUtc) > Date.parse(youtubePublishedAt)

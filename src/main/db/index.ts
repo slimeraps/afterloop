@@ -5,7 +5,7 @@ import { logger } from '../logger'
 import { migrationCount, openDatabase, type OpenedDatabase } from './client'
 import { createRepos, type Repos } from './repos'
 
-export const DB_FILE_NAME = 'channeldeck.db'
+export const DB_FILE_NAME = 'afterloop.db'
 
 let opened: OpenedDatabase | null = null
 let repos: Repos | null = null
@@ -19,7 +19,7 @@ function migrationsFolder(): string {
   return app.isPackaged ? join(process.resourcesPath, 'drizzle') : join(app.getAppPath(), 'drizzle')
 }
 
-/** Opens ~/Library/Application Support/ChannelDeck/channeldeck.db and applies migrations. */
+/** Opens ~/Library/Application Support/Afterloop/afterloop.db and applies migrations. */
 export function initDatabase(): Repos {
   if (repos) return repos
   const file = databasePath()

@@ -80,7 +80,7 @@ export function createGatedHandler<C extends InvokeChannel>(
     const origin = getOrigin()
     if (!origin || !isAppUrl(senderUrl, origin)) {
       logger.warn(`[ipc] ${channel}: blocked call from untrusted sender`, senderUrl)
-      return ipcErr('forbidden', 'This sender may not call ChannelDeck IPC.')
+      return ipcErr('forbidden', 'This sender may not call Afterloop IPC.')
     }
     return run(raw)
   }

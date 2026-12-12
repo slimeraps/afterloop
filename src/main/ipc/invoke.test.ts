@@ -75,7 +75,7 @@ describe('createGatedHandler (sender check)', () => {
   const packagedOrigin = { devServerUrl: undefined }
   const forbidden = {
     ok: false,
-    error: { code: 'forbidden', message: 'This sender may not call ChannelDeck IPC.' }
+    error: { code: 'forbidden', message: 'This sender may not call Afterloop IPC.' }
   }
 
   it('refuses a sender from another page and never runs the handler', async () => {
@@ -129,7 +129,7 @@ describe('createGatedHandler (sender check)', () => {
 
     const fromDev = await dev({ senderFrame: { url: 'http://localhost:5173/' } }, { message: 'a' })
     const fromApp = await packaged(
-      { senderFrame: { url: 'file:///Applications/ChannelDeck.app/out/renderer/index.html' } },
+      { senderFrame: { url: 'file:///Applications/Afterloop.app/out/renderer/index.html' } },
       { message: 'b' }
     )
     expect(fromDev.ok).toBe(true)

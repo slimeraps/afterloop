@@ -1,4 +1,4 @@
-import { visiblePages } from '@renderer/app/nav'
+import { PAGE_GROUPS, visiblePages } from '@renderer/app/nav'
 import { BrandLogo } from '@renderer/components/brand/BrandLogo'
 import { NewPostButton } from '@renderer/components/NewPostButton'
 import { QuotaMeter } from '@renderer/components/QuotaMeter'
@@ -12,6 +12,7 @@ export function AppSidebar(): React.JSX.Element {
   const setPage = useUiStore((s) => s.setPage)
   const appInfo = useAppInfo()
   const settings = useSettings()
+  const pages = visiblePages({ showHealth: settings.data?.settings.showHealth ?? false })
 
   return (
     <aside className="flex w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
@@ -25,29 +26,41 @@ export function AppSidebar(): React.JSX.Element {
         <NewPostButton className="app-no-drag w-full" />
       </div>
 
-      <nav aria-label="Main" className="flex-1 space-y-0.5 px-3">
-        {visiblePages({ showHealth: settings.data?.settings.showHealth ?? false }).map(
-          ({ id, label, icon: Icon }) => {
-            const active = id === page
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setPage(id)}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors',
-                  active
-                    ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
-                    : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground'
-                )}
-              >
-                <Icon className={cn('size-4', active && 'text-primary')} aria-hidden />
-                {label}
-              </button>
-            )
-          }
-        )}
+      <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto px-3">
+        {PAGE_GROUPS.map((group) => (
+          <div
+            key={group.id}
+            role="group"
+            aria-label={group.label}
+            className="mb-3 space-y-0.5 [@media(max-height:720px)]:mb-0 [@media(max-height:720px)]:space-y-0"
+          >
+            <div className="px-2 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase [@media(max-height:720px)]:sr-only">
+              {group.label}
+            </div>
+            {pages
+              .filter((p) => p.group === group.id)
+              .map(({ id, label, icon: Icon }) => {
+                const active = id === page
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setPage(id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors [@media(max-height:720px)]:py-1',
+                      active
+                        ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
+                        : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground'
+                    )}
+                  >
+                    <Icon className={cn('size-4', active && 'text-brand-soft')} aria-hidden />
+                    {label}
+                  </button>
+                )
+              })}
+          </div>
+        ))}
       </nav>
 
       {settings.data?.settings.dryRun ? (

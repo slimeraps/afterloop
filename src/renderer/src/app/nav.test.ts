@@ -3,17 +3,17 @@ import { PAGE_IDS, PAGES, getPage, visiblePages } from './nav'
 
 describe('sidebar pages', () => {
   it('lists the sidebar pages in the order from the brief', () => {
-    expect(PAGES.map((p) => p.label)).toEqual([
-      'Queue',
-      'Calendar',
-      'Analytics',
-      'Clips',
-      'Editor',
-      'Autopost',
-      'Channels',
-      'Templates',
-      'Settings',
-      'Health'
+    expect(PAGES.map((p) => `${p.group}: ${p.label}`)).toEqual([
+      'publishing: Queue',
+      'publishing: Schedule',
+      'publishing: Automation',
+      'workspace: Content Library',
+      'workspace: Editor',
+      'management: Analytics',
+      'management: Connected Accounts',
+      'management: Templates',
+      'management: Settings',
+      'management: Health'
     ])
   })
 
@@ -41,6 +41,6 @@ describe('sidebar pages', () => {
   })
 
   it('looks pages up by id', () => {
-    expect(getPage('clips').label).toBe('Clips')
+    expect(getPage('clips').label).toBe('Content Library')
   })
 })

@@ -296,8 +296,8 @@ export function ClipsPage(): React.JSX.Element {
         title="No clips banked yet"
         action={<Button onClick={() => setPage('channels')}>Connect Twitch</Button>}
       >
-        Connect a Twitch account on the Channels page and ChannelDeck saves every clip to disk,
-        sorted oldest to newest, and keeps it in sync daily.
+        Connect a Twitch account on the Connected Accounts page and Afterloop saves every clip to
+        disk, sorted oldest to newest, and keeps it in sync daily.
       </EmptyState>
     )
   }

@@ -13,7 +13,7 @@ import { logger } from './logger'
 import { runFfmpeg } from './media/ffmpeg'
 
 /**
- * Dev-only screenshot mode for UI work (CHANNELDECK_SCREENSHOTS=<empty folder>, from source
+ * Dev-only screenshot mode for UI work (AFTERLOOP_SCREENSHOTS=<empty folder>, from source
  * only). Runs in that throwaway data folder with Dry Run on, starts no jobs and makes no
  * Google or Twitch calls. Captures every screen empty, fills the database with demo data,
  * captures every screen again, then quits. PNGs land in <folder>/shots.
@@ -215,7 +215,7 @@ export function prepareDemoFolder(dir: string, repos: Repos): void {
       installed: {
         client_id: 'demo-client.apps.googleusercontent.com',
         client_secret: 'demo-not-a-secret',
-        project_id: 'channeldeck-demo'
+        project_id: 'afterloop-demo'
       }
     })
   )
@@ -271,7 +271,7 @@ export async function seedDemoData(dir: string, repos: Repos): Promise<void> {
     portraitVideo
   ])
   // The caption model, when given (it's 190 MB, so screenshots only use one you already have).
-  const model = process.env['CHANNELDECK_DEMO_WHISPER_MODEL']
+  const model = process.env['AFTERLOOP_DEMO_WHISPER_MODEL']
   if (model && existsSync(model)) {
     mkdirSync(join(dir, 'models'), { recursive: true })
     copyFileSync(model, join(dir, 'models', 'ggml-small.en-q5_1.bin'))
@@ -642,12 +642,12 @@ export async function seedDemoData(dir: string, repos: Repos): Promise<void> {
 
 const PAGES = [
   'Queue',
-  'Calendar',
-  'Analytics',
-  'Clips',
+  'Schedule',
+  'Automation',
+  'Content Library',
   'Editor',
-  'Autopost',
-  'Channels',
+  'Analytics',
+  'Connected Accounts',
   'Templates',
   'Settings'
 ]
@@ -755,7 +755,7 @@ export async function captureScreens(
   // 1. Empty: a new install (Google client file imported, nothing else).
   for (const page of PAGES) {
     await go(page)
-    await shot(`empty-${page.toLowerCase()}`)
+    await shot(`empty-${page.toLowerCase().replaceAll(' ', '-')}`)
   }
   await go('Queue')
   emitToRenderer('ui:newPost', undefined)
@@ -775,7 +775,7 @@ export async function captureScreens(
   await settle(2500)
   for (const page of PAGES) {
     await go(page)
-    await tall(`data-${page.toLowerCase()}`)
+    await tall(`data-${page.toLowerCase().replaceAll(' ', '-')}`)
   }
 
   await go('Analytics')
@@ -801,7 +801,7 @@ export async function captureScreens(
   await escape()
   await escape()
 
-  await go('Autopost')
+  await go('Automation')
   if (await click('New rule')) {
     await shot('data-new-rule')
     await escape()
@@ -914,7 +914,7 @@ export async function captureScreens(
   }
   // The clip viewer: both versions (vertical, then switched to horizontal), only the
   // vertical file, only the horizontal file, and a clip that failed to download.
-  await go('Clips')
+  await go('Content Library')
   // The page opens oldest first; switch the sort (the first select) to Newest first.
   await mouseClick('main [role="combobox"]')
   await key('Down')
@@ -939,7 +939,7 @@ export async function captureScreens(
     }
     await escape()
   }
-  // Clips page: select two clips and join them in a new edit.
+  // Content Library page: select two clips and join them in a new edit.
   await mouseClick('[aria-label="Select clip"]')
   await mouseClick('[aria-label="Select clip"]')
   if (await click('Edit together…')) {
@@ -951,9 +951,9 @@ export async function captureScreens(
   // 3. The smallest window the app allows.
   window.setSize(960, 600)
   await settle(800)
-  for (const page of ['Queue', 'Clips', 'Calendar', 'Settings']) {
+  for (const page of ['Queue', 'Content Library', 'Schedule', 'Settings']) {
     await go(page)
-    await shot(`small-${page.toLowerCase()}`)
+    await shot(`small-${page.toLowerCase().replaceAll(' ', '-')}`)
   }
   logger.info(`[screenshots] saved ${n} screenshots to ${out}`)
 }

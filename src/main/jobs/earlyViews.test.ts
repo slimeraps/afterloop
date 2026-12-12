@@ -105,7 +105,7 @@ describe('early views job', () => {
     expect(t.repos.videoSnapshots.latest(['long']).get('long')?.isShort).toBe(false)
   })
 
-  it('counts from a ChannelDeck post’s publish time and uses its Short flag', async () => {
+  it('counts from an Afterloop post’s publish time and uses its Short flag', async () => {
     const { account, tick } = setup([details('mine', { durationSec: 600 })])
     t.repos.posts.create({
       accountId: account.id,

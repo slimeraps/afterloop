@@ -77,7 +77,7 @@ export function ReauthBanner(): React.JSX.Element | null {
         </Button>
       ) : (
         <Button size="sm" onClick={() => setPage('channels')}>
-          Go to Channels
+          Go to Connected Accounts
         </Button>
       )}
     </div>

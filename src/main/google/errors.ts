@@ -183,7 +183,7 @@ export function classifyGoogleError(error: unknown): ClassifiedError {
       message:
         reason === 'uploadLimitExceeded'
           ? "This channel hit YouTube's daily upload limit for the channel (not your API quota). Its uploads wait until midnight Pacific; other channels keep uploading."
-          : "Today's YouTube API quota is used up. ChannelDeck will try again after midnight Pacific.",
+          : "Today's YouTube API quota is used up. Afterloop will try again after midnight Pacific.",
       retryAfterMs
     }
   }

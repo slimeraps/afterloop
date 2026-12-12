@@ -317,7 +317,7 @@ export function RuleEditor({
                   })}
                   {twitch.data?.length === 0 ? (
                     <span className="text-sm text-muted-foreground">
-                      Connect a Twitch channel on the Channels page first.
+                      Connect a Twitch channel on the Connected Accounts page first.
                     </span>
                   ) : null}
                 </div>
@@ -339,7 +339,7 @@ export function RuleEditor({
                       key={value}
                       className={cn(
                         'flex cursor-pointer gap-2 rounded-md border p-3 text-sm',
-                        input.mode === value && 'border-primary bg-primary/5'
+                        input.mode === value && 'border-brand bg-brand/5'
                       )}
                     >
                       <RadioGroupItem value={value} className="mt-0.5" />
@@ -540,7 +540,7 @@ export function RuleEditor({
                     key={value}
                     className={cn(
                       'flex cursor-pointer items-center gap-2 rounded-md border p-3 text-sm',
-                      input.format === value && 'border-primary bg-primary/5'
+                      input.format === value && 'border-brand bg-brand/5'
                     )}
                   >
                     <RadioGroupItem value={value} />

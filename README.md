@@ -1,6 +1,6 @@
-# ChannelDeck
+# Afterloop
 
-**Website: [slimeraps.github.io/channeldeck](https://slimeraps.github.io/channeldeck/)**: features, install and setup guides, your data, the changelog and the privacy policy.
+**Website: [slimeraps.github.io/afterloop](https://slimeraps.github.io/afterloop/)**: features, install and setup guides, your data, the changelog and the privacy policy.
 
 A personal macOS app for running several YouTube channels from one place. It does two jobs:
 
@@ -11,7 +11,7 @@ Scheduling uses YouTube's own scheduled publishing: videos upload as private wit
 
 Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to YouTube and Twitch with your own Google Cloud project and Twitch app. Sign-in tokens are encrypted with the macOS Keychain and never leave the machine.
 
-> **Status:** version 2.5.0. Every feature below is built; see the [changelog](#changelog) at the bottom.
+> **Status:** version 1.0.0. Every feature below is built; see the [changelog](#changelog) at the bottom.
 
 ---
 
@@ -80,7 +80,7 @@ Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to Y
 ### Analytics
 
 - ✅ Views, watch time, average view duration and subscribers for the last 7, 28 or 90 days, per channel or **All channels** added together
-- ✅ Views per day chart (hover a day for its numbers) and the top 10 videos, marked when ChannelDeck posted them
+- ✅ Views per day chart (hover a day for its numbers) and the top 10 videos, marked when Afterloop posted them
 - ✅ **Views by channel** (All channels): a donut of how much each channel adds to the total views, with each channel's views and share
 - ✅ Uses the YouTube Analytics API, which has its own quota, so it doesn't use your 10,000 daily units
 - ✅ **Insights** tab: your best and worst Shorts or videos (by views compared with your other uploads of the same age) compared trait by trait. It opens with an **In short** summary in plain sentences, then what the best do differently, split into **things you decide** and **how viewers and YouTube responded**, what each group has in common (habits both groups share are listed apart), and **why some barely got shown** (under 50 views vs. all the rest), each marked Strong or Possible. Traits include posting day and time, length, title shape, game, layout, captions, the Twitch clip behind it (its views, how old it was, who clipped it), **hook retention** (still watching at 3 s for Shorts, 30 s for videos, plus halfway and the end), **swiped away vs. stayed** (Shorts), **traffic sources** (Shorts feed, browse, suggested, search, channel page, outside YouTube) and engagement
@@ -94,10 +94,10 @@ Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to Y
 - ✅ Daily clip sync at a time you choose, plus on launch/wake if overdue, plus **Sync now**
 - ✅ Full backfill from a start date, resumable after a quit
 - ✅ Downloads landscape and portrait files, thumbnail and metadata, named so Finder sorts oldest to newest
-- ✅ Clips page: sort, filter (game, length, views, featured, posted, dates, title), preview, bulk actions, disk usage
+- ✅ Content Library page: sort, filter (game, length, views, featured, posted, dates, title), preview, bulk actions, disk usage
 - ✅ Clip viewer: **Horizontal** / **Vertical** switch plays the landscape or portrait file (keeps your place in the clip); a version that isn't on disk is greyed out and its tooltip says why
-- ✅ A color per Twitch channel (picked on the Channels page, like YouTube channels), shown on clip cards, Clips tabs, autopost rules and layouts
-- ✅ **All channels** view on the Clips page: sort, filter and bulk-select clips from every channel at once, or pick a few channels to show
+- ✅ A color per Twitch channel (picked on the Connected Accounts page, like YouTube channels), shown on clip cards, Clips tabs, autopost rules and layouts
+- ✅ **All channels** view on the Content Library page: sort, filter and bulk-select clips from every channel at once, or pick a few channels to show
 - ✅ Add clips as draft posts to any YouTube channel; a clip can never be added twice to the same channel
 - ✅ **Post…** on any clip (card or preview) opens the post editor with that clip; **Select all** in the selection bar once a clip is selected
 
@@ -119,7 +119,7 @@ Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to Y
 ### Mac app
 
 - ✅ Native dark UI; macOS notifications for uploads, failures, quota pauses and sign-in problems
-- ✅ Logs in `~/Library/Logs/ChannelDeck` with secrets scrubbed
+- ✅ Logs in `~/Library/Logs/Afterloop` with secrets scrubbed
 - ✅ Menu bar icon with the pending count; its menu shows the next publish time and has Open, Sync clips now, Pause jobs and Quit
 - ✅ Keep in menu bar: closing the window leaves uploads and syncs running; launch at login (installed app)
 - ✅ Hide post titles (for streaming): notifications and the menu bar say "a video" instead of a post's title
@@ -138,17 +138,17 @@ Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to Y
 ### Install the app
 
 1. Build the `.dmg` (see [Building the app](#building-the-app)), or use one you built before.
-2. Open `ChannelDeck-<version>-arm64.dmg` and drag **ChannelDeck** to **Applications**.
-3. Open it. A copy you built on this Mac opens normally. A copy that was downloaded is blocked the first time, because it's ad-hoc signed rather than notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down to the ChannelDeck message, click **Open Anyway**, and confirm. (On macOS 15 and later, right-click → Open no longer skips this.)
-4. Follow the **Set up ChannelDeck** checklist at the top of the Queue. The two sections below walk through the Google and Twitch steps.
+2. Open `Afterloop-<version>-arm64.dmg` and drag **Afterloop** to **Applications**.
+3. Open it. A copy you built on this Mac opens normally. A copy that was downloaded is blocked the first time, because it's ad-hoc signed rather than notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down to the Afterloop message, click **Open Anyway**, and confirm. (On macOS 15 and later, right-click → Open no longer skips this.)
+4. Follow the **Set up Afterloop** checklist at the top of the Queue. The two sections below walk through the Google and Twitch steps.
 
 ### Run from source
 
 Requirements: a Mac with Apple Silicon, [Node.js](https://nodejs.org) 22 or newer (LTS recommended), and Xcode Command Line Tools (`xcode-select --install`) for git.
 
 ```bash
-git clone https://github.com/slimeraps/channeldeck.git
-cd channeldeck
+git clone https://github.com/slimeraps/afterloop.git
+cd afterloop
 npm install
 npm run dev
 ```
@@ -159,39 +159,39 @@ Running from source and the installed app share the same database, so only one c
 
 1. In [Google Cloud Console](https://console.cloud.google.com), create a project and enable **YouTube Data API v3** and **YouTube Analytics API** (the second is only for the Analytics page).
 2. Under **Google Auth Platform → Branding**, fill in the app name and your email for **User support email** and **Developer contact**, plus these links (Google won't let you publish without them; leave the logo empty):
-   - **Application home page:** `https://slimeraps.github.io/channeldeck/`
-   - **Application privacy policy link:** `https://slimeraps.github.io/channeldeck/privacy.html`
+   - **Application home page:** `https://slimeraps.github.io/afterloop/`
+   - **Application privacy policy link:** `https://slimeraps.github.io/afterloop/privacy.html`
    - **Authorized domains:** `slimeraps.github.io`
 
-   Then under **Audience**, set the user type to External and click **Publish app** so the status is **In production**. In Testing mode Google signs you out of every channel after 7 days. You don't need verification for personal use; you'll click **Advanced → Go to ChannelDeck** on the warning screen.
+   Then under **Audience**, set the user type to External and click **Publish app** so the status is **In production**. In Testing mode Google signs you out of every channel after 7 days. You don't need verification for personal use; you'll click **Advanced → Go to Afterloop** on the warning screen.
 
 3. Under **Clients**, create an OAuth client ID of type **Desktop app** and download its JSON.
-4. In ChannelDeck, click **Import…** in the setup checklist (or **Settings → Google and Twitch apps**) and pick the downloaded `client_secret_….json`. Then **Add channel**, once per channel. A Brand Account channel is picked in Google's chooser.
+4. In Afterloop, click **Import…** in the setup checklist (or **Settings → Google and Twitch apps**) and pick the downloaded `client_secret_….json`. Then **Add channel**, once per channel. A Brand Account channel is picked in Google's chooser.
 
-The client file is copied into `~/Library/Application Support/ChannelDeck/google-client.json` with owner-only permissions. It is never stored in this repository (`client_secret*.json` is gitignored).
+The client file is copied into `~/Library/Application Support/Afterloop/google-client.json` with owner-only permissions. It is never stored in this repository (`client_secret*.json` is gitignored).
 
-Sign-in opens your browser and returns to ChannelDeck on a temporary `127.0.0.1` address, so there's nothing to configure for redirects.
+Sign-in opens your browser and returns to Afterloop on a temporary `127.0.0.1` address, so there's nothing to configure for redirects.
 
 ### Connect Twitch (one time)
 
 1. In the [Twitch developer console](https://dev.twitch.tv/console/apps/create), click **Register Your Application**.
 2. Add the OAuth Redirect URL `http://localhost:17563/twitch/callback`, set **Client Type** to **Confidential**, and create it.
-3. Open **Manage**, click **New Secret**, and paste the Client ID and Client Secret into ChannelDeck (**Channels → Twitch accounts**).
+3. Open **Manage**, click **New Secret**, and paste the Client ID and Client Secret into Afterloop (**Channels → Twitch accounts**).
 4. Click **Connect Twitch**, choose whether you're the broadcaster or an editor, and pick how far back to backfill.
 
-Without a secret, ChannelDeck uses Twitch's device-code sign-in instead, but those sign-ins expire after 30 days.
+Without a secret, Afterloop uses Twitch's device-code sign-in instead, but those sign-ins expire after 30 days.
 
-Clips are saved to `~/Movies/ChannelDeck/Clips/<channel>/<year>/<year-month>/` (changeable in Settings) as `2026-11-12_204512_<clip id>_<title>_landscape.mp4`, so Finder sorts them oldest to newest. A thumbnail and a `.json` file with the clip's details sit next to each video.
+Clips are saved to `~/Movies/Afterloop/Clips/<channel>/<year>/<year-month>/` (changeable in Settings) as `2026-11-12_204512_<clip id>_<title>_landscape.mp4`, so Finder sorts them oldest to newest. A thumbnail and a `.json` file with the clip's details sit next to each video.
 
 ### Your data
 
-| What               | Where                                                          |
-| ------------------ | -------------------------------------------------------------- |
-| Database           | `~/Library/Application Support/ChannelDeck/channeldeck.db`     |
-| Google client file | `~/Library/Application Support/ChannelDeck/google-client.json` |
-| Logs               | `~/Library/Logs/ChannelDeck/main.log`                          |
-| Sign-in tokens     | Inside the database, encrypted with the macOS Keychain         |
-| Twitch clips       | `~/Movies/ChannelDeck/Clips` (changeable in Settings)          |
+| What               | Where                                                        |
+| ------------------ | ------------------------------------------------------------ |
+| Database           | `~/Library/Application Support/Afterloop/afterloop.db`       |
+| Google client file | `~/Library/Application Support/Afterloop/google-client.json` |
+| Logs               | `~/Library/Logs/Afterloop/main.log`                          |
+| Sign-in tokens     | Inside the database, encrypted with the macOS Keychain       |
+| Twitch clips       | `~/Movies/Afterloop/Clips` (changeable in Settings)          |
 
 ### Backups
 
@@ -228,17 +228,17 @@ The Analytics page uses the separate YouTube Analytics API, which has its own qu
 npm run dist
 ```
 
-This produces `release/ChannelDeck-<version>-arm64.dmg` (Apple Silicon, ad-hoc signed, not notarized) and the app itself in `release/mac-arm64/`. ffmpeg, ffprobe and SQLite's native module are unpacked from the app archive so they can run, and the database migrations ship in `Contents/Resources/drizzle`.
+This produces `release/Afterloop-<version>-arm64.dmg` (Apple Silicon, ad-hoc signed, not notarized) and the app itself in `release/mac-arm64/`. ffmpeg, ffprobe and SQLite's native module are unpacked from the app archive so they can run, and the database migrations ship in `Contents/Resources/drizzle`.
 
 To check a build without touching your data, run its self-test. It uses a throwaway folder: it applies every migration, makes a test video with the bundled ffmpeg, reads it with ffprobe, renders a vertical version, and runs a Dry Run upload through the real upload job. It prints a report and exits 0 when everything works:
 
 ```bash
-CHANNELDECK_SELF_TEST="$(mktemp -d)" release/mac-arm64/ChannelDeck.app/Contents/MacOS/ChannelDeck
+AFTERLOOP_SELF_TEST="$(mktemp -d)" release/mac-arm64/Afterloop.app/Contents/MacOS/Afterloop
 ```
 
-**Screenshots for UI work:** from source, `npx electron-vite build && CHANNELDECK_SCREENSHOTS="$(mktemp -d)" ./node_modules/.bin/electron .` opens the app on a throwaway folder with Dry Run on, captures every page empty, fills it with demo channels, clips, rules and posts in every status, captures every page again (plus the editors and the smallest window size), and quits. The PNGs are in `<folder>/shots`. It starts no jobs and calls neither Google nor Twitch.
+**Screenshots for UI work:** from source, `npx electron-vite build && AFTERLOOP_SCREENSHOTS="$(mktemp -d)" ./node_modules/.bin/electron .` opens the app on a throwaway folder with Dry Run on, captures every page empty, fills it with demo channels, clips, rules and posts in every status, captures every page again (plus the editors and the smallest window size), and quits. The PNGs are in `<folder>/shots`. It starts no jobs and calls neither Google nor Twitch.
 
-**Logo and icons:** the logo artwork lives in `design/logo/`. `swift scripts/trace-logo.swift design/logo/mark.webp design/logo/logo-light.webp` traces it into vector outlines with Apple's Vision framework: `resources/brand/mark.svg`, `resources/brand/wordmark.svg` and `src/renderer/src/components/brand/paths.ts` (used by the sidebar logo). `swift scripts/draw-icons.swift <dir>` then draws the app icon and the menu bar template images from `mark.svg` with CoreGraphics; copy them to `build/icon.png`, `resources/icon.png` and `resources/trayTemplate(@2x).png`, and make `build/icon.icns` from the PNG with `sips` + `iconutil`.
+**Logo and icons:** drawn by `scripts/brand-assets.mjs` in the website repo, which holds the usage guide. This repo keeps copies: `build/icon.icns` and `build/icon.png`, `resources/icon.png`, `resources/trayTemplate(@2x).png`, `resources/brand/*.svg`, and the same shapes inline in `src/renderer/src/components/brand/BrandLogo.tsx`. The Inter and Space Grotesk fonts ship with the app; their licenses are in `resources/licenses/`.
 
 **Security:** the window is sandboxed with no Node access; it can only call a typed, validated set of functions. Local videos are previewed through a restricted `cdmedia://` protocol. Secrets are never committed or logged.
 
@@ -246,7 +246,14 @@ CHANNELDECK_SELF_TEST="$(mktemp -d)" release/mac-arm64/ChannelDeck.app/Contents/
 
 ## Changelog
 
-Newest first. The website's [changelog page](https://slimeraps.github.io/channeldeck/changelog.html) has a shorter version of each release.
+Newest first. The website's [changelog page](https://slimeraps.github.io/afterloop/changelog.html) has a shorter version of each release.
+
+### 1.0.0 (2026-12-12)
+
+The first Afterloop release. Version numbers start at 1.0; the entries below are development builds from before it.
+
+- New logo, icons, violet theme, and the Inter and Space Grotesk fonts.
+- Sidebar grouped into Publishing, Workspace and Management, with new page names: Content Library, Schedule, Automation and Connected Accounts.
 
 ### 2.6.0 (2026-12-05)
 
@@ -258,7 +265,7 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/channel
 
 ### 2.4.0 (2026-11-30)
 
-- **Early views (2026-11-30):** a background job saves each new public upload's views at 1 h, 3 h, 6 h, 12 h, 24 h, 2 days and 7 days after it goes public, on every connected channel (uploads made outside ChannelDeck too). The Queue's new **First days** box (and each uploaded post's row) compares the latest one with the middle of your last 30 uploads of the same kind (Shorts or videos) at the same point: **Taking off** at 2× or more, **Slow start** under 40%, otherwise **Typical**; it shows just the view count until 5 earlier uploads have that milestone. A milestone missed while the Mac was asleep is skipped, not saved late. Every 30 minutes it reads each channel's newest 50 uploads (1 unit) and, only when one is new or has a milestone due, their statistics (1 unit per 50): about 50–60 units a day per channel. Saved in a new `video_snapshots` table (migration `0014_video_snapshots`), not in backups.
+- **Early views (2026-11-30):** a background job saves each new public upload's views at 1 h, 3 h, 6 h, 12 h, 24 h, 2 days and 7 days after it goes public, on every connected channel (uploads made outside Afterloop too). The Queue's new **First days** box (and each uploaded post's row) compares the latest one with the middle of your last 30 uploads of the same kind (Shorts or videos) at the same point: **Taking off** at 2× or more, **Slow start** under 40%, otherwise **Typical**; it shows just the view count until 5 earlier uploads have that milestone. A milestone missed while the Mac was asleep is skipped, not saved late. Every 30 minutes it reads each channel's newest 50 uploads (1 unit) and, only when one is new or has a milestone due, their statistics (1 unit per 50): about 50–60 units a day per channel. Saved in a new `video_snapshots` table (migration `0014_video_snapshots`), not in backups.
 - **Insights make more sense (2026-11-30):**
   - **Fair to older videos:** videos are ranked by views compared with your other uploads of a similar age ("2.3× typical"), from a curve fitted to the channel's own videos (log views against log age). Views per day since publishing ranked nearly every new Short above every older one, since most Short views come in the first days.
   - **In short:** a few plain sentences at the top: how far apart the best and worst are, whether YouTube barely showed the worst in the Shorts feed (or Home and suggested for videos) and where their views came from instead, and the clearest difference you control.
@@ -278,10 +285,10 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/channel
 
 ### 2.3.0 (2026-11-28)
 
-- **Video insights:** a new **Insights** tab on the Analytics page. Pick a channel, Shorts or Videos, and 90 days / 1 year / All time. ChannelDeck reads your newest 500 uploads (about 1 Data API unit per 25 videos), ranks the public ones that are at least 3 days old by views per day since publishing, and compares the top fifth with the bottom fifth (4–50 videos each; at least 12 videos needed). It lists what the best have in common, what the worst have in common, and what the best do differently, using Fisher's exact test and Mann–Whitney U so a difference is only shown when it's unlikely to be chance (**Strong**, p < 0.05) or worth watching (**Possible**, p < 0.2).
+- **Video insights:** a new **Insights** tab on the Analytics page. Pick a channel, Shorts or Videos, and 90 days / 1 year / All time. Afterloop reads your newest 500 uploads (about 1 Data API unit per 25 videos), ranks the public ones that are at least 3 days old by views per day since publishing, and compares the top fifth with the bottom fifth (4–50 videos each; at least 12 videos needed). It lists what the best have in common, what the worst have in common, and what the best do differently, using Fisher's exact test and Mann–Whitney U so a difference is only shown when it's unlikely to be chance (**Strong**, p < 0.05) or worth watching (**Possible**, p < 0.2).
   - Traits: posting weekday and time of day (your Mac's time zone), length, title length, numbers, emoji, question marks, ALL-CAPS words and hashtags in the title, tags, autopost vs. editor vs. uploaded elsewhere, Twitch game, vertical layout, captions, series, the Twitch clip (its views, days from clip to post, who clipped it), and how viewers behaved (% viewed, likes, comments, shares and new subscribers per 1,000 views).
   - For the best and worst groups it also reads each video's **retention curve** (one YouTube Analytics call per video): % still watching at 3 s (Shorts) or 30 s (videos), halfway and at the end, and where the biggest drop is; and its **traffic sources** grouped like YouTube Studio (Shorts feed, Home/subscriptions, suggested, search, channel page, outside YouTube). For Shorts, **engaged views ÷ views** shows how many plays weren't swiped away.
-  - YouTube's own Short/video label (`creatorContentType`) decides the format; only if YouTube refuses that report does a video ChannelDeck didn't post count as a Short at 3 minutes or less (the page says so).
+  - YouTube's own Short/video label (`creatorContentType`) decides the format; only if YouTube refuses that report does a video Afterloop didn't post count as a Short at 3 minutes or less (the page says so).
   - **Breakdowns** over every compared video: median views per day by posting day, time, length, title length, game and how it was posted, relative to your typical video, with groups under 3 videos greyed out.
   - **Copy for Claude** puts both groups (with retention, traffic and clip columns), the breakdowns and the findings on the clipboard as a ready-to-paste prompt for claude.ai that asks for an in-depth analysis. Results are kept in memory for an hour; nothing is saved or sent anywhere. Retention and traffic are best-effort: if YouTube refuses them the report still loads, with a note.
   - YouTube thumbnails (`i.ytimg.com`) are now allowed in the page's content security policy.
@@ -362,7 +369,7 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/channel
 
 ### 1.6.0 (2026-11-14)
 
-- New **Analytics** page: views, watch time, average view duration, subscribers gained and lost, a views-per-day chart and the top 10 videos for the last 7, 28 or 90 days. Pick one channel or **All channels**, which adds every signed-in channel together (average view duration is weighted by views; top videos are ranked across channels, each with its channel's color). A channel that can't be read is left out with the reason shown. It uses the YouTube Analytics API, which has its own quota, so it doesn't touch your 10,000 daily units; enable **YouTube Analytics API** once in your Google Cloud project. No new sign-in is needed. Titles of videos ChannelDeck didn't post cost one `videos.list` unit per load.
+- New **Analytics** page: views, watch time, average view duration, subscribers gained and lost, a views-per-day chart and the top 10 videos for the last 7, 28 or 90 days. Pick one channel or **All channels**, which adds every signed-in channel together (average view duration is weighted by views; top videos are ranked across channels, each with its channel's color). A channel that can't be read is left out with the reason shown. It uses the YouTube Analytics API, which has its own quota, so it doesn't touch your 10,000 daily units; enable **YouTube Analytics API** once in your Google Cloud project. No new sign-in is needed. Titles of videos Afterloop didn't post cost one `videos.list` unit per load.
 - Fix (2026-11-14): an autopost whose vertical file was already rendered (by an earlier post of the same clip and layout) got stuck on "Uploading" at 0%. It skipped the render, so it never learned the file's size and told YouTube the video was 0 bytes. The upload now reads the real size from the file first, refuses an empty or unknown-size file, and fails with a clear message instead of hanging.
 - Fixed: an imported backup can no longer put a bad Twitch login (like `../x`) into the clip folder path. A backup with a login that isn't letters, digits and underscore (1 to 25 characters) is refused, and the clip folder code refuses it too, so downloads can't land outside your clip folder.
 
@@ -373,7 +380,7 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/channel
 
 ### 1.4.0 (2026-11-13)
 
-- New look: the ChannelDeck logo (the two cards with the play notch) in pink `#ffa6c9`, in the sidebar, the app icon and the menu bar icon. The dark theme uses the brand colors: ink `#10151d`, slate `#263241`, mist `#f5f7fa`, with a slightly darker pink (`#f292b8`) for main buttons and the current page, so the logo stands out.
+- New look: the Afterloop logo (the two cards with the play notch) in pink `#ffa6c9`, in the sidebar, the app icon and the menu bar icon. The dark theme uses the brand colors: ink `#10151d`, slate `#263241`, mist `#f5f7fa`, with a slightly darker pink (`#f292b8`) for main buttons and the current page, so the logo stands out.
 - Autopost: **Duplicate…** in a rule's ⋯ menu opens the rule editor with a copy of its settings, named "… (copy)", to save as a new rule.
 
 ### 1.3.1 (2026-11-13)
@@ -385,7 +392,7 @@ Newest first. The website's [changelog page](https://slimeraps.github.io/channel
 - Calendar: swipe sideways with two fingers on the trackpad (or Shift + mouse wheel) to move to the next or previous week or month. One swipe moves one step.
 - UI pass: the queue table fits the window again. At 1280 px wide its last columns (upload progress and the ⋯ menu) were cut off; progress and Approve now sit under the status, and narrow windows drop the thumbnail and show the channel as a colored dot. Publish times stay on one line.
 - UI pass: times use the same 12-hour clock everywhere (the calendar and the autopost slot lists used 24-hour). Time fields are wide enough for AM/PM. Long folder paths in Settings show their end instead of `/Users/…`. The queue's empty state fits under the setup card, Calendar and Autopost empty states get a button to the Channels page, the rule card's buttons line up, and a saved category that YouTube's list can't confirm shows its number instead of a blank box.
-- Added a screenshot mode for UI work (`CHANNELDECK_SCREENSHOTS`, from source only; see Building).
+- Added a screenshot mode for UI work (`AFTERLOOP_SCREENSHOTS`, from source only; see Building).
 - Added **Settings → Mac → Hide post titles**, for streaming: notifications and the menu bar say "a video" instead of a post's title, so private titles don't show up on stream.
 - Fixed: status sync marked a post "deleted on YouTube" (and freed its clip to be posted again) the first time YouTube's answer left the video out. A video now has to stay missing for an hour, across two checks, before it counts as deleted. A video YouTube reports as deleted still counts at once.
 - Fixed: importing a backup replaced every setting, so an old backup could turn Dry Run off or switch on deleting local files. Import now leaves Dry Run and "delete local files after posting" as they are on this Mac.
@@ -413,15 +420,15 @@ All ten phases are done; this is the first version with a number.
 #### Phase 10: Packaging (2026-11-13)
 
 - `npm run dist` builds an Apple Silicon `.dmg` (ad-hoc signed, not notarized), with ffmpeg, ffprobe and SQLite unpacked and the migrations bundled.
-- Added the **Set up ChannelDeck** checklist: Google client file → consent screen In production → add a channel → Twitch app → connect Twitch → clip folder. You can hide it, and bring it back from Settings.
-- Added a build self-test (`CHANNELDECK_SELF_TEST`) that checks an installed app end to end in a throwaway folder.
+- Added the **Set up Afterloop** checklist: Google client file → consent screen In production → add a channel → Twitch app → connect Twitch → clip folder. You can hide it, and bring it back from Settings.
+- Added a build self-test (`AFTERLOOP_SELF_TEST`) that checks an installed app end to end in a throwaway folder.
 - Older backups (from before a setting existed) still import.
 - README: installing and opening the app, building it, and the self-test.
 
 #### Phase 9: Mac polish (2026-11-13)
 
 - Added the menu bar icon: pending count beside it; menu with the next publish time, Open, Sync clips now, Pause jobs and Quit.
-- Closing the window keeps ChannelDeck running in the menu bar (Settings → Keep in menu bar). Added launch at login.
+- Closing the window keeps Afterloop running in the menu bar (Settings → Keep in menu bar). Added launch at login.
 - Added the quota meter to the sidebar and Settings, and disk usage per Twitch channel.
 - Added "Delete local files after posting": video files of clips whose posts are all published (and vertical renders) are removed after the days you choose.
 - Added backup export/import. The file never holds sign-in tokens or secrets; imported channels need Reconnect, and imported rules start switched off.

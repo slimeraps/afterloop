@@ -24,7 +24,7 @@ export const insightsInputSchema = z
   .strict()
 export type InsightsInput = z.input<typeof insightsInputSchema>
 
-export const INSIGHT_SOURCES = ['autopost', 'channeldeck', 'outside'] as const
+export const INSIGHT_SOURCES = ['autopost', 'afterloop', 'outside'] as const
 export type InsightSource = (typeof INSIGHT_SOURCES)[number]
 
 /** Traffic sources, grouped the way YouTube Studio shows them. */
@@ -84,12 +84,12 @@ export const insightVideoSchema = z.object({
   subscribersGained: z.number().nullable(),
   tagCount: z.number().int(),
   thumbnailUrl: z.string().nullable(),
-  /** The ChannelDeck post that uploaded it, if any. */
+  /** The Afterloop post that uploaded it, if any. */
   postId: z.string().nullable(),
   source: z.enum(INSIGHT_SOURCES),
   /** Twitch game, when the video came from a banked clip. */
   game: z.string().nullable(),
-  /** Vertical layout kind, when ChannelDeck rendered it. */
+  /** Vertical layout kind, when Afterloop rendered it. */
   layout: z.string().nullable(),
   captions: z.boolean().nullable(),
   inSeries: z.boolean().nullable(),

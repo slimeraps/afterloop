@@ -117,7 +117,7 @@ function DailyChart({ days }: { days: AnalyticsDay[] }): React.JSX.Element {
                 <path
                   // Rounded top, square base on the baseline.
                   d={`M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + barW - r} Q${x + barW},${y} ${x + barW},${y + r} V${y + h} Z`}
-                  className={cn('fill-primary', hover !== null && hover !== i && 'opacity-50')}
+                  className={cn('fill-brand', hover !== null && hover !== i && 'opacity-50')}
                 />
               ) : null}
               {i % labelEvery === 0 ? (
@@ -271,7 +271,7 @@ function Report({
                           </>
                         ) : null}
                         {all && v.postId ? ' · ' : null}
-                        {v.postId ? 'Posted by ChannelDeck' : null}
+                        {v.postId ? 'Posted by Afterloop' : null}
                       </span>
                     ) : null}
                   </td>
@@ -326,7 +326,7 @@ export function AnalyticsPage(): React.JSX.Element {
       <EmptyState
         icon={BarChart3}
         title="No channels to show"
-        action={<Button onClick={() => setPage('channels')}>Go to Channels</Button>}
+        action={<Button onClick={() => setPage('channels')}>Go to Connected Accounts</Button>}
       >
         Connect a YouTube channel (or reconnect one that needs signing in) to see its views, watch
         time, subscribers and top videos here.
@@ -347,7 +347,7 @@ export function AnalyticsPage(): React.JSX.Element {
             className={cn(
               '-mb-px border-b-2 px-3 pb-2 text-sm',
               view === v
-                ? 'border-primary font-medium'
+                ? 'border-brand font-medium'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             )}
           >
