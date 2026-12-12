@@ -293,6 +293,10 @@ The first Afterloop release. Version numbers start at 1.0; the entries below are
   - **Copy for Claude** puts both groups (with retention, traffic and clip columns), the breakdowns and the findings on the clipboard as a ready-to-paste prompt for claude.ai that asks for an in-depth analysis. Results are kept in memory for an hour; nothing is saved or sent anywhere. Retention and traffic are best-effort: if YouTube refuses them the report still loads, with a note.
   - YouTube thumbnails (`i.ytimg.com`) are now allowed in the page's content security policy.
 
+### Unreleased
+
+- **TikTok plan:** PLAN.md now has phases T0–T5 for posting to TikTok accounts (manual posts, cross-posts and autopost rules) with TikTok's Direct Post API. Nothing is built yet.
+
 ### 2.2.1 (2026-11-16)
 
 - **Per-channel upload limit:** when YouTube refuses an upload with `uploadLimitExceeded` (the channel's own daily cap, not your project's API quota), only that channel waits until midnight Pacific. Before, one channel at its limit paused uploads for **every** channel, so autoposts on the others missed their times while the sidebar quota looked nearly empty. Now a banner says which channel hit its limit, and when its uploads resume; its Queue rows show **Channel limit**; the Channels page shows an **Upload limit** badge; and you get one notification explaining it. **Try now** on the banner (or Retry / Upload now on one of its posts) tests whether the limit has lifted. The limit is saved on the channel (`accounts.upload_limited_until_utc`, migration 0013), so a relaunch keeps it on that channel only. Running out of the project's quota (`quotaExceeded`) still pauses everything, as before. New Health event: `account.upload_limited`.
