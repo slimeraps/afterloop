@@ -365,7 +365,7 @@ export function AutopostPage(): React.JSX.Element {
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              className="size-4 accent-primary"
+              className="size-4 accent-brand"
               checked={cancelUpcoming}
               onChange={(e) => setCancelUpcoming(e.target.checked)}
             />

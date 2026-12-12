@@ -430,7 +430,7 @@ export function LayoutEditor({
                   key={k.value}
                   className={cn(
                     'flex cursor-pointer gap-2 rounded-md border p-3 text-sm',
-                    kind === k.value && 'border-primary bg-primary/5'
+                    kind === k.value && 'border-brand bg-brand/5'
                   )}
                 >
                   <RadioGroupItem value={k.value} className="mt-0.5" />

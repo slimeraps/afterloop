@@ -171,7 +171,7 @@ export function SetupChecklist(): React.JSX.Element | null {
         </Button>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded bg-muted">
-        <div className="h-full bg-primary" style={{ width: `${(done / steps.length) * 100}%` }} />
+        <div className="h-full bg-brand" style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
       <ol className="mt-3 divide-y">
         {steps.map((step, i) => (
@@ -182,7 +182,7 @@ export function SetupChecklist(): React.JSX.Element | null {
                 step.done
                   ? 'border-green-500 bg-green-500/15 text-green-400'
                   : step === next
-                    ? 'border-primary text-primary'
+                    ? 'border-brand text-brand-soft'
                     : 'text-muted-foreground'
               )}
             >

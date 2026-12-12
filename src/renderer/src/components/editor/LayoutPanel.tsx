@@ -67,7 +67,7 @@ export function LayoutPanel({
           <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <input
               type="checkbox"
-              className="size-3.5 accent-primary"
+              className="size-3.5 accent-brand"
               checked={everyPiece}
               onChange={(e) => setEveryPiece(e.target.checked)}
             />
@@ -150,7 +150,7 @@ function Option({
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-2 rounded-md border px-2.5 py-2 text-left text-sm transition-colors',
-        active ? 'border-primary bg-primary/10' : 'border-transparent hover:bg-muted'
+        active ? 'border-brand bg-brand/10' : 'border-transparent hover:bg-muted'
       )}
       aria-pressed={active}
     >
@@ -163,7 +163,7 @@ function Option({
         <span className="block truncate">{label}</span>
         <span className="block truncate text-xs text-muted-foreground">{hint}</span>
       </span>
-      {active ? <Check className="size-4 text-primary" aria-hidden /> : null}
+      {active ? <Check className="size-4 text-brand-soft" aria-hidden /> : null}
     </button>
   )
 }

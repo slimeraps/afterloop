@@ -80,7 +80,7 @@ function StrengthTag({ strength }: { strength: InsightFinding['strength'] }) {
     <span
       className={cn(
         'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium',
-        strength === 'strong' ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground'
+        strength === 'strong' ? 'bg-brand/15 text-brand-soft' : 'bg-muted text-muted-foreground'
       )}
       title={
         strength === 'strong'
@@ -241,10 +241,10 @@ function Breakdown({ breakdown }: { breakdown: InsightBreakdown }): React.JSX.El
                         className={cn(
                           'h-2 rounded-full',
                           r.relative >= 1.25 && !few
-                            ? 'bg-primary'
+                            ? 'bg-brand'
                             : r.relative <= 0.75 && !few
                               ? 'bg-muted-foreground/60'
-                              : 'bg-primary/40'
+                              : 'bg-brand/40'
                         )}
                         style={{ width: `${Math.max(2, (r.relative / max) * 100)}%` }}
                       />
@@ -282,9 +282,9 @@ function Report({ report }: { report: InsightsReport }): React.JSX.Element {
   const results = report.differences.filter((f) => f.about === 'result')
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3">
+      <section className="rounded-xl border border-brand/30 bg-brand/5 px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <Lightbulb className="size-4 text-primary" aria-hidden />
+          <Lightbulb className="size-4 text-brand-soft" aria-hidden />
           In short
         </h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">

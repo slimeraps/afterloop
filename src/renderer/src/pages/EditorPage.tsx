@@ -149,7 +149,7 @@ export function EditorPage(): React.JSX.Element {
             {list.map((p) => (
               <div
                 key={p.id}
-                className="group overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary"
+                className="group overflow-hidden rounded-lg border bg-card transition-colors hover:border-brand"
               >
                 <button
                   type="button"

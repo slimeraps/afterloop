@@ -137,7 +137,7 @@ export function Preview({
       hits.current.find((h) => h.id === state.selectedText) ??
       stickerHits.current.find((h) => h.id === state.selectedOverlay)
     if (chosen && !state.playing) {
-      ctx.strokeStyle = '#ffa6c9'
+      ctx.strokeStyle = '#a78bfa'
       ctx.lineWidth = 2 / k
       ctx.setLineDash([8 / k, 6 / k])
       ctx.strokeRect(

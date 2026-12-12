@@ -149,7 +149,7 @@ export function ClipLibraryDialog({
                   key={clip.id}
                   type="button"
                   onClick={() => onPick(clip)}
-                  className="group overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-primary"
+                  className="group overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-brand"
                 >
                   <div className="relative aspect-video bg-muted">
                     {clip.thumbnailUrl ? (

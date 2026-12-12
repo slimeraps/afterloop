@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
 import './styles/globals.css'
 
 import { StrictMode } from 'react'

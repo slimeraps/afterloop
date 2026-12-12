@@ -117,7 +117,7 @@ function DailyChart({ days }: { days: AnalyticsDay[] }): React.JSX.Element {
                 <path
                   // Rounded top, square base on the baseline.
                   d={`M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + barW - r} Q${x + barW},${y} ${x + barW},${y + r} V${y + h} Z`}
-                  className={cn('fill-primary', hover !== null && hover !== i && 'opacity-50')}
+                  className={cn('fill-brand', hover !== null && hover !== i && 'opacity-50')}
                 />
               ) : null}
               {i % labelEvery === 0 ? (
@@ -347,7 +347,7 @@ export function AnalyticsPage(): React.JSX.Element {
             className={cn(
               '-mb-px border-b-2 px-3 pb-2 text-sm',
               view === v
-                ? 'border-primary font-medium'
+                ? 'border-brand font-medium'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             )}
           >

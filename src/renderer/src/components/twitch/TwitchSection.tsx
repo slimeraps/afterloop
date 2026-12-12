@@ -188,7 +188,7 @@ function TwitchRow({
             <span>{pct}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded bg-muted">
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-brand transition-[width]" style={{ width: `${pct}%` }} />
           </div>
         </div>
       ) : null}

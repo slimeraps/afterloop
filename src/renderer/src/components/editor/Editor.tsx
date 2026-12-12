@@ -480,7 +480,7 @@ export function Editor({
             <div className="flex items-center gap-2">
               <div className="h-1.5 w-32 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full bg-primary transition-[width]"
+                  className="h-full bg-brand transition-[width]"
                   style={{ width: `${Math.round(render.fraction * 100)}%` }}
                 />
               </div>

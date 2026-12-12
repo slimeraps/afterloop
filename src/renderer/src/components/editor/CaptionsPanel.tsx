@@ -115,7 +115,7 @@ export function CaptionsPanel({ spec }: { spec: EditSpec }): React.JSX.Element {
           <div className="space-y-2">
             <div className="h-1.5 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full bg-primary transition-[width]"
+                className="h-full bg-brand transition-[width]"
                 style={{ width: `${Math.round(downloadProgress * 100)}%` }}
               />
             </div>
@@ -195,7 +195,7 @@ export function CaptionsPanel({ spec }: { spec: EditSpec }): React.JSX.Element {
         <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <input
             type="checkbox"
-            className="size-3.5 accent-primary"
+            className="size-3.5 accent-brand"
             checked={captions.enabled}
             onChange={(e) =>
               change({ ...spec, captions: { ...captions, enabled: e.target.checked } })
@@ -294,7 +294,7 @@ export function CaptionsPanel({ spec }: { spec: EditSpec }): React.JSX.Element {
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
-          className="size-4 accent-primary"
+          className="size-4 accent-brand"
           checked={style.uppercase}
           onChange={(e) => setStyle({ uppercase: e.target.checked })}
         />

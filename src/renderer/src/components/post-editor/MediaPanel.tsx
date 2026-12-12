@@ -107,7 +107,7 @@ export function MediaPanel({
       onDrop={onDrop}
       className={cn(
         'flex h-64 flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 text-center transition-colors',
-        over ? 'border-primary bg-primary/5' : 'border-border',
+        over ? 'border-brand bg-brand/5' : 'border-border',
         invalid && 'border-destructive/60'
       )}
     >

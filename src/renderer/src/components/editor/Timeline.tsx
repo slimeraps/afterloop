@@ -336,7 +336,7 @@ export function Timeline({
                   key={`${i}-${segment.sourcePath}-${segment.inSec}`}
                   className={cn(
                     'absolute top-0 flex h-full cursor-grab flex-col overflow-hidden rounded-md border bg-muted active:cursor-grabbing',
-                    isSelected ? 'border-primary ring-2 ring-primary/60' : 'border-border'
+                    isSelected ? 'border-brand ring-2 ring-brand/60' : 'border-border'
                   )}
                   style={{ left, width: w - 2 }}
                   onPointerDown={(e) => onBlockDown(e, i)}
@@ -371,14 +371,14 @@ export function Timeline({
                   </span>
                   {/* Trim handles */}
                   <div
-                    className="absolute inset-y-0 left-0 cursor-ew-resize bg-primary/0 hover:bg-primary/60"
+                    className="absolute inset-y-0 left-0 cursor-ew-resize bg-brand/0 hover:bg-brand/60"
                     style={{ width: HANDLE }}
                     onPointerDown={(e) => onHandleDown(e, i, 'in')}
                     role="separator"
                     aria-label="Trim the start"
                   />
                   <div
-                    className="absolute inset-y-0 right-0 cursor-ew-resize bg-primary/0 hover:bg-primary/60"
+                    className="absolute inset-y-0 right-0 cursor-ew-resize bg-brand/0 hover:bg-brand/60"
                     style={{ width: HANDLE }}
                     onPointerDown={(e) => onHandleDown(e, i, 'out')}
                     role="separator"
