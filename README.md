@@ -11,7 +11,7 @@ Scheduling uses YouTube's own scheduled publishing: videos upload as private wit
 
 Everything runs locally on your Mac (Apple Silicon, recent macOS). It talks to YouTube and Twitch with your own Google Cloud project and Twitch app. Sign-in tokens are encrypted with the macOS Keychain and never leave the machine.
 
-> **Status:** version 1.0.0. Every feature below is built; see the [changelog](#changelog) at the bottom.
+> **Status:** version 2.7.0. Every feature below is built; see the [changelog](#changelog) at the bottom.
 
 ---
 
@@ -248,9 +248,9 @@ AFTERLOOP_SELF_TEST="$(mktemp -d)" release/mac-arm64/Afterloop.app/Contents/MacO
 
 Newest first. The website's [changelog page](https://slimeraps.github.io/afterloop/changelog.html) has a shorter version of each release.
 
-### 1.0.0 (2026-12-12)
+### 2.7.0 (2026-12-12)
 
-The first Afterloop release. Version numbers start at 1.0; the entries below are development builds from before it.
+The first release under the name Afterloop.
 
 - New logo, icons, violet theme, and the Inter and Space Grotesk fonts.
 - Sidebar grouped into Publishing, Workspace and Management, with new page names: Content Library, Schedule, Automation and Connected Accounts.
