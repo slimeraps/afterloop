@@ -1,14 +1,14 @@
-/* ChannelDeck site. Colors match the app's dark theme (src/renderer/src/styles/globals.css). */
+/* Afterloop site. Colors match the app's dark theme (src/renderer/src/styles/globals.css). */
 :root {
   color-scheme: dark;
-  --brand: #ffa6c9;
-  --primary: #f292b8;
-  --bg: #10151d;
-  --card: #161d28;
-  --muted: #263241;
-  --text: #f5f7fa;
-  --text-muted: #95a1b3;
-  --border: rgb(245 247 250 / 9%);
+  --brand: #a78bfa;
+  --primary: #6d28d9;
+  --bg: #0d0d12;
+  --card: #16161f;
+  --muted: #1e1e2a;
+  --text: #f7f7fa;
+  --text-muted: #a1a1aa;
+  --border: #272733;
   --amber: #fbbf24;
 }
 
@@ -39,7 +39,7 @@ a {
 }
 
 a:hover {
-  color: var(--primary);
+  color: #c4b5fd;
 }
 
 /* Top bar */
@@ -47,7 +47,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(16 21 29 / 88%);
+  background: rgb(13 13 18 / 88%);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--border);
@@ -70,13 +70,8 @@ a:hover {
   margin-right: auto;
 }
 
-.site-nav .logo img:first-child {
-  height: 30px;
-  width: auto;
-}
-
-.site-nav .logo img:last-child {
-  height: 17px;
+.site-nav .logo img {
+  height: 26px;
   width: auto;
 }
 
@@ -270,12 +265,12 @@ kbd {
   font-weight: 600;
   text-decoration: none;
   background: var(--primary);
-  color: var(--bg);
+  color: #fff;
 }
 
 .button:hover {
-  background: var(--brand);
-  color: var(--bg);
+  background: #5b21b6;
+  color: #fff;
 }
 
 .button.secondary {

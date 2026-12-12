@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Your data · ChannelDeck</title>
+    <title>Your data · Afterloop</title>
     <meta
       name="description"
-      content="Where ChannelDeck keeps your data, how backups work, and how YouTube quota works."
+      content="Where Afterloop keeps your data, how backups work, and how YouTube quota works."
     />
-    <meta name="theme-color" content="#10151d" />
+    <meta name="theme-color" content="#0d0d12" />
     <link rel="icon" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <nav class="site-nav" aria-label="Site">
       <div class="inner">
-        <a class="logo" href="index.html" aria-label="ChannelDeck home">
-          <img src="img/mark.svg" alt="" width="29" height="30" />
-          <img src="img/wordmark.svg" alt="ChannelDeck" width="125" height="17" />
+        <a class="logo" href="index.html" aria-label="Afterloop home">
+          <img src="img/logo.svg" alt="Afterloop" width="145" height="26" />
         </a>
         <ul>
           <li><a href="features.html">Features</a></li>
@@ -33,8 +32,8 @@
     <main>
       <h1>Your data</h1>
       <p class="lede">
-        Everything ChannelDeck keeps is on your Mac. Here's where it lives, how to back it up, and
-        how YouTube's quota works.
+        Everything Afterloop keeps is on your Mac. Here's where it lives, how to back it up, and how
+        YouTube's quota works.
       </p>
 
       <h2 id="where">Where it lives</h2>
@@ -48,11 +47,11 @@
         <tbody>
           <tr>
             <td>Database</td>
-            <td><code>~/Library/Application Support/ChannelDeck/channeldeck.db</code></td>
+            <td><code>~/Library/Application Support/Afterloop/afterloop.db</code></td>
           </tr>
           <tr>
             <td>Google client file</td>
-            <td><code>~/Library/Application Support/ChannelDeck/google-client.json</code></td>
+            <td><code>~/Library/Application Support/Afterloop/google-client.json</code></td>
           </tr>
           <tr>
             <td>Sign-in tokens</td>
@@ -60,7 +59,7 @@
           </tr>
           <tr>
             <td>Twitch clips</td>
-            <td><code>~/Movies/ChannelDeck/Clips</code> (you can change it in Settings)</td>
+            <td><code>~/Movies/Afterloop/Clips</code> (you can change it in Settings)</td>
           </tr>
           <tr>
             <td>Rendered Shorts and edits</td>
@@ -68,15 +67,15 @@
           </tr>
           <tr>
             <td>Stickers and logos for the editor</td>
-            <td><code>~/Library/Application Support/ChannelDeck/editor-assets</code></td>
+            <td><code>~/Library/Application Support/Afterloop/editor-assets</code></td>
           </tr>
           <tr>
             <td>Caption speech model (190 MB, only if you turn on captions)</td>
-            <td><code>~/Library/Application Support/ChannelDeck/models</code></td>
+            <td><code>~/Library/Application Support/Afterloop/models</code></td>
           </tr>
           <tr>
             <td>Logs</td>
-            <td><code>~/Library/Logs/ChannelDeck/main.log</code></td>
+            <td><code>~/Library/Logs/Afterloop/main.log</code></td>
           </tr>
         </tbody>
       </table>
@@ -141,8 +140,8 @@
         </tbody>
       </table>
       <p>
-        The sidebar's meter shows today's use. The Autopost page warns you when your rules plus your
-        queue would go over a limit on any day of the coming week.
+        The sidebar's meter shows today's use. The Automation page warns you when your rules plus
+        your queue would go over a limit on any day of the coming week.
       </p>
       <p>
         The Analytics page uses the separate YouTube Analytics API, which has its own quota and
@@ -166,20 +165,20 @@
       <p>
         Settings shows how much space each Twitch channel's clips use. Turn on
         <strong>Delete local files after posting</strong> to remove clip videos a number of days
-        after every post that uses them is published. ChannelDeck only deletes inside your clip
-        folder and never a file a post still needs.
+        after every post that uses them is published. Afterloop only deletes inside your clip folder
+        and never a file a post still needs.
       </p>
 
       <h2 id="delete">Deleting everything</h2>
       <ol>
         <li>
-          Remove your channels in ChannelDeck. That revokes its access to your Google and Twitch
+          Remove your channels in Afterloop. That revokes its access to your Google and Twitch
           accounts.
         </li>
-        <li>Quit ChannelDeck.</li>
+        <li>Quit Afterloop.</li>
         <li>
-          Delete <code>~/Library/Application Support/ChannelDeck</code>, your clip folder and
-          <code>~/Library/Logs/ChannelDeck</code>.
+          Delete <code>~/Library/Application Support/Afterloop</code>, your clip folder and
+          <code>~/Library/Logs/Afterloop</code>.
         </li>
       </ol>
       <p>
@@ -192,12 +191,12 @@
       <footer>
         <p>
           <a href="privacy.html">Privacy policy</a> ·
-          <a href="https://github.com/slimeraps/channeldeck">GitHub</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/releases">Releases</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/issues">Questions and bugs</a>
+          <a href="https://github.com/slimeraps/afterloop">GitHub</a> ·
+          <a href="https://github.com/slimeraps/afterloop/releases">Releases</a> ·
+          <a href="https://github.com/slimeraps/afterloop/issues">Questions and bugs</a>
         </p>
         <p>
-          ChannelDeck is a personal project. It isn't made by or affiliated with YouTube, Google or
+          Afterloop is a personal project. It isn't made by or affiliated with YouTube, Google or
           Twitch.
         </p>
       </footer>

@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Setup · ChannelDeck</title>
+    <title>Setup · Afterloop</title>
     <meta
       name="description"
-      content="Connect your Google Cloud project, YouTube channels and Twitch app to ChannelDeck."
+      content="Connect your Google Cloud project, YouTube channels and Twitch app to Afterloop."
     />
-    <meta name="theme-color" content="#10151d" />
+    <meta name="theme-color" content="#0d0d12" />
     <link rel="icon" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <nav class="site-nav" aria-label="Site">
       <div class="inner">
-        <a class="logo" href="index.html" aria-label="ChannelDeck home">
-          <img src="img/mark.svg" alt="" width="29" height="30" />
-          <img src="img/wordmark.svg" alt="ChannelDeck" width="125" height="17" />
+        <a class="logo" href="index.html" aria-label="Afterloop home">
+          <img src="img/logo.svg" alt="Afterloop" width="145" height="26" />
         </a>
         <ul>
           <li><a href="features.html">Features</a></li>
@@ -33,7 +32,7 @@
     <main>
       <h1>Setup</h1>
       <p class="lede">
-        ChannelDeck talks to YouTube and Twitch with your own free developer apps, so your quota and
+        Afterloop talks to YouTube and Twitch with your own free developer apps, so your quota and
         your sign-ins belong to you. Each part takes a few minutes and you only do it once.
       </p>
 
@@ -59,11 +58,11 @@
           <ul>
             <li>
               <strong>Application home page:</strong>
-              <code>https://slimeraps.github.io/channeldeck/</code>
+              <code>https://slimeraps.github.io/afterloop/</code>
             </li>
             <li>
               <strong>Application privacy policy link:</strong>
-              <code>https://slimeraps.github.io/channeldeck/privacy.html</code>
+              <code>https://slimeraps.github.io/afterloop/privacy.html</code>
             </li>
             <li><strong>Authorized domains:</strong> <code>slimeraps.github.io</code></li>
           </ul>
@@ -77,7 +76,7 @@
           <strong>Desktop app</strong> and download its JSON file.
         </li>
         <li>
-          In ChannelDeck, click <strong>Import…</strong> in the setup checklist (or
+          In Afterloop, click <strong>Import…</strong> in the setup checklist (or
           <strong>Settings → Google and Twitch apps</strong>) and pick the downloaded
           <code>client_secret_….json</code>.
         </li>
@@ -91,14 +90,14 @@
         <p>
           <strong>Why "In production"?</strong> In Testing mode, Google signs you out of every
           channel after 7 days. You don't need Google's verification for personal use: on the
-          warning screen, click <strong>Advanced → Go to ChannelDeck</strong>.
+          warning screen, click <strong>Advanced → Go to Afterloop</strong>.
         </p>
       </div>
 
       <p>
-        Sign-in opens your browser and comes back to ChannelDeck on a temporary
+        Sign-in opens your browser and comes back to Afterloop on a temporary
         <code>127.0.0.1</code> address, so there are no redirect URLs to set up. The client file is
-        copied into ChannelDeck's own folder with owner-only permissions.
+        copied into Afterloop's own folder with owner-only permissions.
       </p>
 
       <h2 id="twitch">Connect Twitch</h2>
@@ -113,7 +112,7 @@
         </li>
         <li>
           Open <strong>Manage</strong>, click <strong>New Secret</strong>, and paste the Client ID
-          and Client Secret into ChannelDeck (<strong>Channels → Twitch accounts</strong>).
+          and Client Secret into Afterloop (<strong>Channels → Twitch accounts</strong>).
         </li>
         <li>
           Click <strong>Connect Twitch</strong>, choose whether you're the broadcaster or an editor
@@ -121,12 +120,12 @@
         </li>
       </ol>
       <p>
-        Without a secret, ChannelDeck uses Twitch's device-code sign-in instead, but those sign-ins
+        Without a secret, Afterloop uses Twitch's device-code sign-in instead, but those sign-ins
         expire after 30 days.
       </p>
       <p>
         Clips are saved to
-        <code>~/Movies/ChannelDeck/Clips/&lt;channel&gt;/&lt;year&gt;/&lt;year-month&gt;/</code>
+        <code>~/Movies/Afterloop/Clips/&lt;channel&gt;/&lt;year&gt;/&lt;year-month&gt;/</code>
         (you can change the folder in Settings), named like
         <code>2026-11-12_204512_&lt;clip id&gt;_&lt;title&gt;_landscape.mp4</code> so Finder sorts
         them oldest to newest. A thumbnail and a <code>.json</code> file with the clip's details sit
@@ -135,7 +134,7 @@
 
       <h2 id="checklist">The setup checklist</h2>
       <p>
-        The <strong>Set up ChannelDeck</strong> card at the top of the Queue ticks off each step as
+        The <strong>Set up Afterloop</strong> card at the top of the Queue ticks off each step as
         you finish it: Google client file, consent screen in production, a YouTube channel, the
         Twitch app, a Twitch channel, and your clip folder. You can hide it and bring it back from
         Settings.
@@ -143,20 +142,20 @@
 
       <h2>Try it safely first</h2>
       <p>
-        <strong>Dry Run</strong> is in <strong>Settings → Uploads</strong>. While it's on,
-        ChannelDeck shows exactly what it would send to YouTube and moves posts through their
-        statuses without uploading anything.
+        <strong>Dry Run</strong> is in <strong>Settings → Uploads</strong>. While it's on, Afterloop
+        shows exactly what it would send to YouTube and moves posts through their statuses without
+        uploading anything.
       </p>
 
       <footer>
         <p>
           <a href="privacy.html">Privacy policy</a> ·
-          <a href="https://github.com/slimeraps/channeldeck">GitHub</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/releases">Releases</a> ·
-          <a href="https://github.com/slimeraps/channeldeck/issues">Questions and bugs</a>
+          <a href="https://github.com/slimeraps/afterloop">GitHub</a> ·
+          <a href="https://github.com/slimeraps/afterloop/releases">Releases</a> ·
+          <a href="https://github.com/slimeraps/afterloop/issues">Questions and bugs</a>
         </p>
         <p>
-          ChannelDeck is a personal project. It isn't made by or affiliated with YouTube, Google or
+          Afterloop is a personal project. It isn't made by or affiliated with YouTube, Google or
           Twitch.
         </p>
       </footer>
